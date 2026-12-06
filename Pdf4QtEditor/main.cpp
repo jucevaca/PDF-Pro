@@ -31,6 +31,9 @@
 #include <QSettings>
 #include <QApplication>
 #include <QCommandLineParser>
+#include <QSplashScreen>
+#include <QPainter>
+#include <QFont>
 
 #include "pdfdbgheap.h"
 
@@ -102,8 +105,25 @@ int main(int argc, char *argv[])
     QIcon appIcon(":/app-icon.svg");
     QApplication::setWindowIcon(appIcon);
 
+    QPixmap splashImage(640, 320);
+    splashImage.fill(QColor("#102B50"));
+    {
+        QPainter painter(&splashImage);
+        painter.setRenderHint(QPainter::Antialiasing);
+        appIcon.paint(&painter, QRect(270, 36, 100, 100));
+        painter.setPen(Qt::white);
+        painter.setFont(QFont("Segoe UI", 26, QFont::Bold));
+        painter.drawText(QRect(0, 150, 640, 62), Qt::AlignCenter, QStringLiteral("VARGAS PDF PRO"));
+        painter.setFont(QFont("Segoe UI", 12));
+        painter.drawText(QRect(0, 220, 640, 40), Qt::AlignCenter, QStringLiteral("VARGO | Powered by PDF4QT"));
+    }
+    QSplashScreen splash(splashImage);
+    splash.show();
+    application.processEvents();
+
     pdfviewer::PDFEditorMainWindow mainWindow;
     mainWindow.show();
+    splash.finish(&mainWindow);
 
     QStringList arguments = parser.positionalArguments();
     if (!arguments.isEmpty())
