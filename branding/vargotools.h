@@ -17,6 +17,7 @@
 #include <QFont>
 #include <QStyle>
 #include <initializer_list>
+#include <functional>
 
 inline void installVargoTools(QMainWindow& window, bool editor)
 {
@@ -84,6 +85,24 @@ inline void installVargoTools(QMainWindow& window, bool editor)
     auto* tabs = new QTabWidget(ribbon);
     tabs->setDocumentMode(true);
     tabs->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    // Plugin actions are owned by their plugins rather than by the main window.
+    // Find their actual QAction objects through the existing menus.
+    std::function<QAction*(QMenu*, const QString&)> findMenuAction;
+    findMenuAction = [&](QMenu* menu, const QString& name) -> QAction* {
+        if (!menu) return nullptr;
+        for (QAction* action : menu->actions()) {
+            if (action->objectName() == name) return action;
+            if (auto* found = findMenuAction(action->menu(), name)) return found;
+        }
+        return nullptr;
+    };
+    auto findAction = [&](const char* name) -> QAction* {
+        const QString id = QString::fromLatin1(name);
+        if (auto* action = window.findChild<QAction*>(id)) return action;
+        for (QAction* top : window.menuBar()->actions())
+            if (auto* action = findMenuAction(top->menu(), id)) return action;
+        return nullptr;
+    };
     auto category = [&](const char* label, std::initializer_list<const char*> names) {
         auto* scroll = new QScrollArea(tabs);
         scroll->setWidgetResizable(true);
@@ -95,7 +114,7 @@ inline void installVargoTools(QMainWindow& window, bool editor)
         row->setSpacing(6);
         int count = 0;
         for (const char* name : names) {
-            auto* action = window.findChild<QAction*>(QString::fromLatin1(name));
+            auto* action = findAction(name);
             if (!action) continue;
             auto* button = new QToolButton(page);
             button->setDefaultAction(action);
@@ -124,6 +143,8 @@ inline void installVargoTools(QMainWindow& window, bool editor)
     category("View", {"actionFitPage", "actionFitWidth", "actionZoom_In", "actionZoom_Out", "actionRotateLeft", "actionRotateRight", "actionFullscreenMode", "actionGoToPreviousPage", "actionGoToNextPage"});
     category("Text", {"actionSelectText", "actionSelectTable", "actionSelectTextAll", "actionCopyText"});
     if (editor) {
+        category("Edit PDF", {"editortool_activateAction", "editortool_createTextAction", "editortool_createSvgImageAction", "editortool_createFreehandCurveAction", "editortool_createRectangleAction", "editortool_undoAction", "editortool_redoAction"});
+        category("Sign PDF", {"signaturetool_activateAction", "signaturetool_createFreehandCurveAction", "signaturetool_createTextAction", "signaturetool_createSvgImageAction", "signaturetool_clearAction", "signaturetool_signElectronicallyAction", "signaturetool_signDigitallyAction", "signaturetool_certificatesAction"});
         category("Review", {"actionCreateTextHighlight", "actionCreateTextUnderline", "actionCreateTextStrikeout", "actionStickyNoteComment", "actionDeleteAnnotation"});
         category("Insert", {"actionInlineText", "actionCreateHyperlink", "actionInsertPageNumbers", "actionCreateRectangle", "actionCreateEllipse", "actionCreateFreehandCurve"});
         category("OCR", {"actionRecognizeText", "actionPrepareScannedPages", "actionBatchRecognizeText", "actionManageOCRLanguages"});
