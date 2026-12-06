@@ -249,8 +249,8 @@ jobs:
           $version = (Get-Content -Path ".\pdf4qt\build\version.txt" -Raw).Trim()
           Write-Host "Version: $version"
           echo "pdf4qt_version=$version" >> $env:GITHUB_ENV
-          echo "msipackagefilename=JakubMelka.PDF4QT_${version}.msi" >> $env:GITHUB_ENV
-          Write-Host "MSI package file name: JakubMelka.PDF4QT_${version}.msi"
+          echo "msipackagefilename=VARGAS-PDF-PRO-${version}.msi" >> $env:GITHUB_ENV
+          Write-Host "MSI package file name: VARGAS-PDF-PRO-${version}.msi"
 
       - name: Find WiXUIExtension.dll
         shell: pwsh
@@ -276,7 +276,7 @@ jobs:
       - name: Create MSIX Package
         shell: pwsh
         run: |
-          MakeAppx pack /d ".\pdf4qt\build\install\usr\bin" /p ".\pdf4qt\build\install\JakubMelka.PDF4QT_${{ env.pdf4qt_version }}.msix"
+          MakeAppx pack /d ".\pdf4qt\build\install\usr\bin" /p ".\pdf4qt\build\install\VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.msix"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       # The zip archive is created here (not by Create_Release_Draft), so the attested file is the file of the
@@ -285,7 +285,7 @@ jobs:
         shell: pwsh
         working-directory: pdf4qt\build\install\usr\bin
         run: |
-          7z a -tzip -mx=9 "..\..\PDF4QT-Windows-${{ env.pdf4qt_version }}.zip" *
+          7z a -tzip -mx=9 "..\..\VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.zip" *
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       # The transparency log of Sigstore fails sometimes (HTTP 500), the attestation is tried once more
@@ -296,8 +296,8 @@ jobs:
         with:
           subject-path: |
             ${{ github.workspace }}/pdf4qt/build/install/${{ env.msipackagefilename }}
-            ${{ github.workspace }}/pdf4qt/build/install/JakubMelka.PDF4QT_${{ env.pdf4qt_version }}.msix
-            ${{ github.workspace }}/pdf4qt/build/install/PDF4QT-Windows-${{ env.pdf4qt_version }}.zip
+            ${{ github.workspace }}/pdf4qt/build/install/VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.msix
+            ${{ github.workspace }}/pdf4qt/build/install/VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.zip
 
       - name: Attest packages (wait before the retry)
         if: steps.attest.outcome == 'failure'
@@ -309,22 +309,22 @@ jobs:
         with:
           subject-path: |
             ${{ github.workspace }}/pdf4qt/build/install/${{ env.msipackagefilename }}
-            ${{ github.workspace }}/pdf4qt/build/install/JakubMelka.PDF4QT_${{ env.pdf4qt_version }}.msix
-            ${{ github.workspace }}/pdf4qt/build/install/PDF4QT-Windows-${{ env.pdf4qt_version }}.zip
+            ${{ github.workspace }}/pdf4qt/build/install/VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.msix
+            ${{ github.workspace }}/pdf4qt/build/install/VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.zip
 
       - name: Upload ZIP archive
         uses: actions/upload-artifact@v7
         with:
-          name: 'PDF4QT-Windows-${{ env.pdf4qt_version }}.zip'
-          path: .\pdf4qt\build\install\PDF4QT-Windows-${{ env.pdf4qt_version }}.zip
+          name: 'VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.zip'
+          path: .\pdf4qt\build\install\VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.zip
           retention-days: 7
           compression-level: 0
 
       - name: Upload MSIX package
         uses: actions/upload-artifact@v7
         with:
-          name: 'JakubMelka.PDF4QT_${{ env.pdf4qt_version }}.msix'
-          path: .\pdf4qt\build\install\JakubMelka.PDF4QT_${{ env.pdf4qt_version }}.msix
+          name: 'VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.msix'
+          path: .\pdf4qt\build\install\VARGAS-PDF-PRO-${{ env.pdf4qt_version }}.msix
           retention-days: 7
           compression-level: 0
 
