@@ -39,9 +39,9 @@ int main(int argc, char *argv[])
     QApplication application(argc, argv);
 
     QCoreApplication::setOrganizationName("VARGO");
-    QCoreApplication::setApplicationName("VARGAS PDF Reader");
+    QCoreApplication::setApplicationName("VARGO PDF Reader");
     QCoreApplication::setApplicationVersion(pdf::PDF_LIBRARY_VERSION);
-    QApplication::setApplicationDisplayName(QApplication::translate("Application", "VARGAS PDF Reader"));
+    QApplication::setApplicationDisplayName(QApplication::translate("Application", "VARGO PDF Reader"));
 
     QCommandLineOption noDrm("no-drm", "Disable DRM settings of documents.");
     QCommandLineOption lightGui("theme-light", "Use a light theme for the GUI.");
