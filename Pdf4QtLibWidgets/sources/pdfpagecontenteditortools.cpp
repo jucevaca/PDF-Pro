@@ -31,6 +31,7 @@
 #include <QMouseEvent>
 #include <QFileDialog>
 #include <QImageReader>
+#include <QMessageBox>
 #include <QGuiApplication>
 #include <QStandardPaths>
 
@@ -531,24 +532,27 @@ void PDFCreatePCElementImageTool::selectImage()
     dialog.setAcceptMode(QFileDialog::AcceptOpen);
     dialog.setFileMode(QFileDialog::ExistingFile);
 
-    if (dialog.exec() == QFileDialog::Accepted)
-    {
-        QString fileName = dialog.selectedFiles().constFirst();
-        QFile file(fileName);
-        if (file.open(QFile::ReadOnly))
-        {
-            m_element->setContent(file.readAll());
-            file.close();
-        }
-        else
-        {
-            setActive(false);
-        }
-    }
-    else
+    if (dialog.exec() != QFileDialog::Accepted)
     {
         setActive(false);
+        return;
     }
+
+    const QString fileName = dialog.selectedFiles().constFirst();
+    QFile file(fileName);
+    if (file.open(QFile::ReadOnly))
+    {
+        m_element->setContent(file.readAll());
+        if (m_element->hasValidImage())
+        {
+            m_imageDirectory = dialog.directory().absolutePath();
+            return;
+        }
+    }
+
+    setActive(false);
+    QMessageBox::warning(getProxy()->getWidget(), tr("Cannot Import Image"),
+                         tr("The selected file could not be read as an image."));
 }
 
 void PDFCreatePCElementImageTool::onPointPicked(PDFInteger pageIndex, QPointF pagePoint)

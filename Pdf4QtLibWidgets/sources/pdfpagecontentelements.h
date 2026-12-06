@@ -335,6 +335,7 @@ public:
     virtual QString getDescription() const override;
     virtual const PDFPageContentImageElement* asElementImage() const override { return this; }
 
+    bool hasValidImage() const;
     const QByteArray& getContent() const;
     void setContent(const QByteArray& newContent);
 

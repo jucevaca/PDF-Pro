@@ -1353,7 +1353,12 @@ void PDFPageContentImageElement::setSize(QSizeF size)
 
 QString PDFPageContentImageElement::getDescription() const
 {
-    return formatDescription(PDFTranslationContext::tr("SVG image"));
+    return formatDescription(PDFTranslationContext::tr("Image"));
+}
+
+bool PDFPageContentImageElement::hasValidImage() const
+{
+    return m_renderer->isValid() || !m_image.isNull();
 }
 
 const QByteArray& PDFPageContentImageElement::getContent() const
@@ -1368,6 +1373,7 @@ void PDFPageContentImageElement::setContent(const QByteArray& newContent)
         m_content = newContent;
 
         m_renderer = std::make_unique<QSvgRenderer>();
+        m_image = QImage();
 
         QXmlStreamReader xml(m_content);
         while (!xml.atEnd() && !xml.hasError())
@@ -1389,7 +1395,7 @@ void PDFPageContentImageElement::setContent(const QByteArray& newContent)
 
             QImageReader reader(&buffer);
             m_image = reader.read();
-            buffer.close();;
+            buffer.close();
         }
     }
 }

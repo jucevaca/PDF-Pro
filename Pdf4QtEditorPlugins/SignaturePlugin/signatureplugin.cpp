@@ -69,7 +69,7 @@ void SignaturePlugin::setWidget(pdf::PDFWidget* widget)
     QAction* createVerticalLineAction = new QAction(QIcon(":/pdfplugins/signatureplugin/create-vertical-line.svg"), tr("Create &Vertical Line"), this);
     QAction* createLineAction = new QAction(QIcon(":/pdfplugins/signatureplugin/create-line.svg"), tr("Create &Line"), this);
     QAction* createDotAction = new QAction(QIcon(":/pdfplugins/signatureplugin/create-dot.svg"), tr("Create &Dot"), this);
-    QAction* createSvgImageAction = new QAction(QIcon(":/pdfplugins/signatureplugin/create-svg-image.svg"), tr("Create SVG &Image"), this);
+    QAction* createSvgImageAction = new QAction(QIcon(":/pdfplugins/signatureplugin/create-svg-image.svg"), tr("Import Signature &Image"), this);
     QAction* clearAction = new QAction(QIcon(":/pdfplugins/signatureplugin/clear.svg"), tr("Clear All &Graphics"), this);
     QAction* signElectronicallyAction = new QAction(QIcon(":/pdfplugins/signatureplugin/sign-electronically.svg"), tr("Sign &Electronically"), this);
     QAction* signDigitallyAction = new QAction(QIcon(":/pdfplugins/signatureplugin/sign-digitally.svg"), tr("Sign Digitally &With Certificate"), this);
@@ -86,6 +86,7 @@ void SignaturePlugin::setWidget(pdf::PDFWidget* widget)
     createVerticalLineAction->setObjectName("signaturetool_createVerticalLineAction");
     createLineAction->setObjectName("signaturetool_createLineAction");
     createDotAction->setObjectName("signaturetool_createDotAction");
+    createSvgImageAction->setToolTip(tr("Import a signature image (PNG, JPEG or SVG)"));
     createSvgImageAction->setObjectName("signaturetool_createSvgImageAction");
     clearAction->setObjectName("signaturetool_clearAction");
     signElectronicallyAction->setObjectName("signaturetool_signElectronicallyAction");

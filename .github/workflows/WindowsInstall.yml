@@ -2,6 +2,12 @@ name: Windows_MSI
 
 on:
   workflow_dispatch:
+  push:
+    branches: [development]
+    paths:
+      - 'Pdf4QtEditorPlugins/SignaturePlugin/**'
+      - 'Pdf4QtLibWidgets/sources/pdfpagecontentelements.*'
+      - 'Pdf4QtLibWidgets/sources/pdfpagecontenteditortools.*'
 
 permissions:
   contents: read
@@ -209,6 +215,12 @@ jobs:
           cmake --build build --target release_translations --config Release -j6
           cmake --build build --config Release -j6
           cmake --install build --config Release
+
+      - name: Run unit tests
+        working-directory: pdf4qt
+        run: |
+          export PATH="$PWD/build/install/usr/bin:$VCPKG_INSTALLED_DIR/$VCPKG_TRIPLET/bin:$PATH"
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error
 
       # The generator of Visual Studio is multi-configuration, the configuration is given by --config. The check
       # of the installed binaries is the real guarantee: a debug build (also a debug Qt) links the debug runtime.
