@@ -1,5 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file>app-icon.svg</file>
+        <file alias="vargo-logo.png">../branding/vargo_pdf_pro_logo.png</file>
+        <file alias="vargo-splash.png">../branding/vargo_pdf_pro_splash_screen.png</file>
     </qresource>
 </RCC>
