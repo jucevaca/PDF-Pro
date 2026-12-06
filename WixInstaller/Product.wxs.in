@@ -4,15 +4,15 @@
   <!-- 1 when the OCR support is built (PDF4QT_ENABLE_OCR of CMake), otherwise 0: the OCR components are left out -->
   <?define PDF4QT_ENABLE_OCR="${PDF4QT_WIX_OCR}" ?>
 
-  <Product Id="*" Name="PDF4QT" Language="1033" Version="${PDF4QT_VERSION}" Manufacturer="Jakub Melka" UpgradeCode="26336d8a-b2e7-44fc-9a73-68aa99900c7a">
-    <Package Id="*" InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Manufacturer="Jakub Melka" Keywords="pdf,editor,viewer" />
+  <Product Id="*" Name="VARGAS PDF PRO" Language="1033" Version="${PDF4QT_VERSION}" Manufacturer="VARGO" UpgradeCode="b4ab8ed8-5b20-4a9c-92b1-5e65bd37f174">
+    <Package Id="*" InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Manufacturer="VARGO" Keywords="pdf,editor,viewer" />
 
-    <MajorUpgrade DowngradeErrorMessage="A newer version of PDF4QT is already installed." />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of VARGAS PDF PRO is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
     <WixVariable Id="WixUILicenseRtf" Value="explic.rtf" />
 
-    <Feature Id="feature_PDF4QT_Framework" Title="PDF4QT" Level="1" ConfigurableDirectory="INSTALLFOLDER" Absent="disallow" AllowAdvertise="no" Display="expand" Description="Framework libraries and other data files required to run all other programs.">
+    <Feature Id="feature_PDF4QT_Framework" Title="VARGAS PDF PRO" Level="1" ConfigurableDirectory="INSTALLFOLDER" Absent="disallow" AllowAdvertise="no" Display="expand" Description="Framework libraries and other data files required to run all other programs.">
       <ComponentGroupRef Id="PDF4QT_Framework" />
       <ComponentRef Id="ProgramMenuDir" />
 
@@ -43,12 +43,12 @@
   <Fragment>
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="ProgramFilesFolder">
-        <Directory Id="INSTALLFOLDER" Name="PDF4QT" />
+        <Directory Id="INSTALLFOLDER" Name="VARGAS PDF PRO" />
       </Directory>
       <Directory Id="DesktopFolder" Name="Desktop"/>
       <Directory Id="ProgramMenuFolder" Name="Programs">
-        <Directory Id="ProgramMenuDir" Name="PDF4QT">
-          <Component Id="ProgramMenuDir" Guid="{33A118A2-C455-45C1-9E0C-710750A71335}">
+        <Directory Id="ProgramMenuDir" Name="VARGAS PDF PRO">
+          <Component Id="ProgramMenuDir" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000001}">
             <RemoveFolder Id="ProgramMenuDir" On="uninstall" />
             <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]" Type="string" Value="" KeyPath="yes" />
           </Component>
@@ -59,199 +59,199 @@
 
   <Fragment>
     <ComponentGroup Id="PDF4QT_Framework">
-      <Component Id="cmplibcrypto" Directory="INSTALLFOLDER" Guid="{66259284-4454-4AD2-92D4-AEED3D27A0EC}">
+      <Component Id="cmplibcrypto" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000002}">
         <File Id="fillibcrypto" KeyPath="yes" Source="$(var.MyInstallDir)\libcrypto-3-x64.dll" />
       </Component>
-      <Component Id="cmplibssl" Directory="INSTALLFOLDER" Guid="{B0309455-5073-465A-B3C4-83CEAE720761}">
+      <Component Id="cmplibssl" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000003}">
         <File Id="fillibssl" KeyPath="yes" Source="$(var.MyInstallDir)\libssl-3-x64.dll" />
       </Component>
-      <Component Id="cmpPdf4QtLibCore" Directory="INSTALLFOLDER" Guid="{C8CFFAE9-F913-4103-BD46-A8299E42938E}">
+      <Component Id="cmpPdf4QtLibCore" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000004}">
         <File Id="filPdf4QtLibCore" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtLibCore.dll" />
       </Component>
-      <Component Id="cmpPdf4QtLibWidgets" Directory="INSTALLFOLDER" Guid="{40A714A4-3F2A-41BE-9C70-216FAB048061}">
+      <Component Id="cmpPdf4QtLibWidgets" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000005}">
         <File Id="filPdf4QtLibWidgets" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtLibWidgets.dll" />
       </Component>
-      <Component Id="cmpPdf4QtLibGui" Directory="INSTALLFOLDER" Guid="{A6399A6E-EF73-4699-A723-E72529C248DB}">
+      <Component Id="cmpPdf4QtLibGui" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000006}">
         <File Id="filPdf4QtLibGui" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtLibGui.dll" />
       </Component>
-      <Component Id="cmpPdfTool" Directory="INSTALLFOLDER" Guid="{E5C28C55-AC18-4E71-B84E-82745BC0360B}">
+      <Component Id="cmpPdfTool" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000007}">
         <File Id="filPdfTool" KeyPath="yes" Source="$(var.MyInstallDir)\PdfTool.exe" />
       </Component>
-      <Component Id="cmpQt6Core" Directory="INSTALLFOLDER" Guid="{D8024726-7864-42BE-9E38-DFF782AC5C97}">
+      <Component Id="cmpQt6Core" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000008}">
         <File Id="filQt6Core" KeyPath="yes" Source="$(var.MyInstallDir)\Qt6Core.dll" />
       </Component>
-      <Component Id="cmpQt6Gui" Directory="INSTALLFOLDER" Guid="{E881017F-DF56-440F-B5AA-6D6A01ECCC42}">
+      <Component Id="cmpQt6Gui" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000009}">
                 <File Id="filQt6Gui" KeyPath="yes" Source="$(var.MyInstallDir)\Qt6Gui.dll" />
       </Component>
-      <Component Id="cmpQt6Network" Directory="INSTALLFOLDER" Guid="{69DD98CF-191F-4E16-9475-7201CF05630D}">
+      <Component Id="cmpQt6Network" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000000A}">
                 <File Id="filQt6Network" KeyPath="yes" Source="$(var.MyInstallDir)\Qt6Network.dll" />
       </Component>
-      <Component Id="cmpQt6PrintSupport" Directory="INSTALLFOLDER" Guid="{C8045343-5FD3-4349-B4E6-B770F4D28381}">
+      <Component Id="cmpQt6PrintSupport" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000000B}">
                 <File Id="filQt6PrintSupport" KeyPath="yes" Source="$(var.MyInstallDir)\Qt6PrintSupport.dll" />
       </Component>
-      <Component Id="cmpQt6Svg" Directory="INSTALLFOLDER" Guid="{8324FA84-C4A4-47E8-849B-62D5FD5F2B4A}">
+      <Component Id="cmpQt6Svg" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000000C}">
                 <File Id="filQt6Svg" KeyPath="yes" Source="$(var.MyInstallDir)\Qt6Svg.dll" />
       </Component>
-      <Component Id="cmpQt6TextToSpeech" Directory="INSTALLFOLDER" Guid="{82AAD343-207F-4812-BC7E-0F17D9F6B8CD}">
+      <Component Id="cmpQt6TextToSpeech" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000000D}">
                 <File Id="filQt6TextToSpeech" KeyPath="yes" Source="$(var.MyInstallDir)\Qt6TextToSpeech.dll" />
       </Component>
-      <Component Id="cmpQt6Widgets" Directory="INSTALLFOLDER" Guid="{C686E727-51FF-4A40-A7FE-E1A2130FDAAF}">
+      <Component Id="cmpQt6Widgets" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000000E}">
                 <File Id="filQt6Widgets" KeyPath="yes" Source="$(var.MyInstallDir)\Qt6Widgets.dll" />
       </Component>
-      <Component Id="cmpQt6Xml" Directory="INSTALLFOLDER" Guid="{686836FB-9324-4849-AEFC-3AC5575BE2EC}">
+      <Component Id="cmpQt6Xml" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000000F}">
                 <File Id="filQt6Xml" KeyPath="yes" Source="$(var.MyInstallDir)\Qt6Xml.dll" />
       </Component>
-      <Component Id="cmpqsvgicon" Directory="dir_iconengines" Guid="{2A149233-0A00-466A-A962-D28D3D5DE53C}">
+      <Component Id="cmpqsvgicon" Directory="dir_iconengines" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000010}">
         <File Id="filqsvgicon" KeyPath="yes" Source="$(var.MyInstallDir)\iconengines\qsvgicon.dll" />
       </Component>
-      <Component Id="cmpqgif" Directory="dir_imageformats" Guid="{33659C3C-A04E-47C3-855B-EB3771F210F3}">
+      <Component Id="cmpqgif" Directory="dir_imageformats" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000011}">
         <File Id="filqgif" KeyPath="yes" Source="$(var.MyInstallDir)\imageformats\qgif.dll" />
       </Component>
-      <Component Id="cmpqicns" Directory="dir_imageformats" Guid="{A8B580B2-FF02-4C3F-8226-FC8888D0F088}">
+      <Component Id="cmpqicns" Directory="dir_imageformats" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000012}">
         <File Id="filqicns" KeyPath="yes" Source="$(var.MyInstallDir)\imageformats\qicns.dll" />
       </Component>
-      <Component Id="cmpqico" Directory="dir_imageformats" Guid="{97AB6FB0-A714-42DC-810D-4276F0C81398}">
+      <Component Id="cmpqico" Directory="dir_imageformats" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000013}">
         <File Id="filqico" KeyPath="yes" Source="$(var.MyInstallDir)\imageformats\qico.dll" />
       </Component>
-      <Component Id="cmpqjpeg" Directory="dir_imageformats" Guid="{71C0EF13-5693-4CEC-B690-92872DECAC76}">
+      <Component Id="cmpqjpeg" Directory="dir_imageformats" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000014}">
         <File Id="filqjpeg" KeyPath="yes" Source="$(var.MyInstallDir)\imageformats\qjpeg.dll" />
       </Component>
-      <Component Id="cmpqsvg" Directory="dir_imageformats" Guid="{A036D6FA-5473-40BC-BE2A-3698830A5E11}">
+      <Component Id="cmpqsvg" Directory="dir_imageformats" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000015}">
         <File Id="filqsvg" KeyPath="yes" Source="$(var.MyInstallDir)\imageformats\qsvg.dll" />
       </Component>
-      <Component Id="cmpqtga" Directory="dir_imageformats" Guid="{28B2A1D2-DD40-4ADE-9ECF-AC2226D7331A}">
+      <Component Id="cmpqtga" Directory="dir_imageformats" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000016}">
         <File Id="filqtga" KeyPath="yes" Source="$(var.MyInstallDir)\imageformats\qtga.dll" />
       </Component>
-      <Component Id="cmpqtiff" Directory="dir_imageformats" Guid="{E934CB6B-D99D-42AC-86BC-61CB8B88EB6A}">
+      <Component Id="cmpqtiff" Directory="dir_imageformats" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000017}">
         <File Id="filqtiff" KeyPath="yes" Source="$(var.MyInstallDir)\imageformats\qtiff.dll" />
       </Component>
-      <Component Id="cmpqwebp" Directory="dir_imageformats" Guid="{EE55D0FD-5843-4F0B-952A-9B22757C461A}">
+      <Component Id="cmpqwebp" Directory="dir_imageformats" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000018}">
         <File Id="filqwebp" KeyPath="yes" Source="$(var.MyInstallDir)\imageformats\qwebp.dll" />
       </Component>
-      <Component Id="cqwbmp" Directory="dir_imageformats" Guid="{7DAD6CB3-5245-479B-A715-E2AEFDD473A7}">
+      <Component Id="cqwbmp" Directory="dir_imageformats" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000019}">
         <File Id="fqwbmp" KeyPath="yes" Source="$(var.MyInstallDir)\imageformats\qwbmp.dll" />
       </Component>
-      <Component Id="cmpqwindows" Directory="dir_platforms" Guid="{8A574FB6-B003-45E6-80F2-0989BEE14A63}">
+      <Component Id="cmpqwindows" Directory="dir_platforms" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000001A}">
         <File Id="filqwindows" KeyPath="yes" Source="$(var.MyInstallDir)\platforms\qwindows.dll" />
       </Component>
-      <Component Id="cmpqmodernwindowsstyle" Directory="dir_styles" Guid="{1A418DAB-7A24-4695-A773-4DC161926350}">
+      <Component Id="cmpqmodernwindowsstyle" Directory="dir_styles" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000001B}">
         <File Id="filqmodernwindowsstyle" KeyPath="yes" Source="$(var.MyInstallDir)\styles\qmodernwindowsstyle.dll" />
       </Component>
-      <Component Id="cmpqschannelbackend" Directory="dir_tls" Guid="{6B0E1F4A-3C2D-4E85-9A71-D4F25C8E0B13}">
+      <Component Id="cmpqschannelbackend" Directory="dir_tls" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000001C}">
         <File Id="filqschannelbackend" KeyPath="yes" Source="$(var.MyInstallDir)\tls\qschannelbackend.dll" />
       </Component>
-      <Component Id="cmpqcertonlybackend" Directory="dir_tls" Guid="{C93A7D52-0E8B-4F16-B2D4-71A6E3F95C28}">
+      <Component Id="cmpqcertonlybackend" Directory="dir_tls" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000001D}">
         <File Id="filqcertonlybackend" KeyPath="yes" Source="$(var.MyInstallDir)\tls\qcertonlybackend.dll" />
       </Component>
-      <Component Id="cmpqtexttospeech_sapi" Directory="dir_texttospeech" Guid="{305900CC-4483-4E0F-B611-C32FD9E01021}">
+      <Component Id="cmpqtexttospeech_sapi" Directory="dir_texttospeech" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000001E}">
         <File Id="filqtexttospeech_sapi" KeyPath="yes" Source="$(var.MyInstallDir)\texttospeech\qtexttospeech_sapi.dll" />
       </Component>
-      <Component Id="cmpqtexttospeech_winrt" Directory="dir_texttospeech" Guid="{2C0A052A-969F-4583-9DE2-86D1D6F60F56}">
+      <Component Id="cmpqtexttospeech_winrt" Directory="dir_texttospeech" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000001F}">
         <File Id="filqtexttospeech_winrt" KeyPath="yes" Source="$(var.MyInstallDir)\texttospeech\qtexttospeech_winrt.dll" />
       </Component>
-      <Component Id="vcredist1" Directory="INSTALLFOLDER" Guid="{737E5322-B760-4B1B-BCB9-04A590449A91}">
+      <Component Id="vcredist1" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000020}">
         <File Id="fvcredist1" KeyPath="yes" Source="$(var.MyInstallDir)\concrt140.dll" />
       </Component>
-      <Component Id="vcredist2" Directory="INSTALLFOLDER" Guid="{A5090D1F-8A58-4E66-9582-5E5F6B5CC039}">
+      <Component Id="vcredist2" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000021}">
         <File Id="fvcredist2" KeyPath="yes" Source="$(var.MyInstallDir)\msvcp140.dll" />
       </Component>
-      <Component Id="vcredist3" Directory="INSTALLFOLDER" Guid="{31368A99-D43C-490C-ACC4-E9463CFBECE8}">
+      <Component Id="vcredist3" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000022}">
         <File Id="fvcredist3" KeyPath="yes" Source="$(var.MyInstallDir)\msvcp140_1.dll" />
       </Component>
-      <Component Id="vcredist4" Directory="INSTALLFOLDER" Guid="{5F088E9B-4B29-4555-BAB6-D202F47733E0}">
+      <Component Id="vcredist4" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000023}">
         <File Id="fvcredist4" KeyPath="yes" Source="$(var.MyInstallDir)\msvcp140_2.dll" />
       </Component>
-      <Component Id="vcredist5" Directory="INSTALLFOLDER" Guid="{B4D706C6-7A7F-42AA-A17B-805DECAC4CFD}">
+      <Component Id="vcredist5" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000024}">
         <File Id="fvcredist5" KeyPath="yes" Source="$(var.MyInstallDir)\msvcp140_atomic_wait.dll" />
       </Component>
-      <Component Id="vcredist6" Directory="INSTALLFOLDER" Guid="{B2A3B733-8EC6-4CE7-A53C-6C8F08D051C2}">
+      <Component Id="vcredist6" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000025}">
         <File Id="fvcredist6" KeyPath="yes" Source="$(var.MyInstallDir)\msvcp140_codecvt_ids.dll" />
       </Component>
-      <Component Id="vcredist7" Directory="INSTALLFOLDER" Guid="{BB162C0D-DF65-4AE3-8092-0C20C6F5B5F7}">
+      <Component Id="vcredist7" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000026}">
         <File Id="fvcredist7" KeyPath="yes" Source="$(var.MyInstallDir)\vccorlib140.dll" />
       </Component>
-      <Component Id="vcredist8" Directory="INSTALLFOLDER" Guid="{EFA4E0DC-3168-41E2-9DFE-17E1D3CA9EBF}">
+      <Component Id="vcredist8" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000027}">
         <File Id="fvcredist8" KeyPath="yes" Source="$(var.MyInstallDir)\vcruntime140.dll" />
       </Component>
-      <Component Id="vcredist9" Directory="INSTALLFOLDER" Guid="{6DCE4807-C0E6-4B9C-AD10-0974A93CF833}">
+      <Component Id="vcredist9" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000028}">
         <File Id="fvcredist9" KeyPath="yes" Source="$(var.MyInstallDir)\vcruntime140_1.dll" />
       </Component>
-      <Component Id="czlib1" Directory="INSTALLFOLDER" Guid="{EE4B59A0-62B3-462A-B059-6D8792BF33BE}">
+      <Component Id="czlib1" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000029}">
         <File Id="fzlib1" KeyPath="yes" Source="$(var.MyInstallDir)\z.dll" />
       </Component>
-      <Component Id="cQt6Multimedia" Directory="INSTALLFOLDER" Guid="{726B6B8D-04F0-46A2-9716-E6FFCEEB00B7}">
+      <Component Id="cQt6Multimedia" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000002A}">
         <File Id="fQt6Multimedia" KeyPath="yes" Source="$(var.MyInstallDir)\Qt6Multimedia.dll" />
       </Component>
-      <Component Id="copenjp2" Directory="INSTALLFOLDER" Guid="{951B543B-4241-4DF9-962B-2E255A1C1230}">
+      <Component Id="copenjp2" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000002B}">
         <File Id="fopenjp2" KeyPath="yes" Source="$(var.MyInstallDir)\openjp2.dll" />
       </Component>
-      <Component Id="clibpng16" Directory="INSTALLFOLDER" Guid="{C0A90403-EA5D-4FE5-B07E-167B1B32EA2A}">
+      <Component Id="clibpng16" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000002C}">
         <File Id="flibpng16" KeyPath="yes" Source="$(var.MyInstallDir)\libpng16.dll" />
       </Component>
-      <Component Id="clegacy" Directory="INSTALLFOLDER" Guid="{77057FB3-0B80-4E91-BC64-351F92995A99}">
+      <Component Id="clegacy" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000002D}">
         <File Id="flegacy" KeyPath="yes" Source="$(var.MyInstallDir)\legacy.dll" />
       </Component>
-      <Component Id="clcms2" Directory="INSTALLFOLDER" Guid="{039142EE-1542-46C5-B0C4-338221920946}">
+      <Component Id="clcms2" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000002E}">
         <File Id="flcms2" KeyPath="yes" Source="$(var.MyInstallDir)\lcms2-2.dll" />
       </Component>
-      <Component Id="cfreetype" Directory="INSTALLFOLDER" Guid="{5848291F-6C7A-45B4-A98D-2DEFE546CB8D}">
+      <Component Id="cfreetype" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000002F}">
         <File Id="ffreetype" KeyPath="yes" Source="$(var.MyInstallDir)\freetype.dll" />
       </Component>
-      <Component Id="cbrotlicommon" Directory="INSTALLFOLDER" Guid="{CD839072-52C4-48E8-A6AA-1950D4F096F4}">
+      <Component Id="cbrotlicommon" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000030}">
         <File Id="fbrotlicommon" KeyPath="yes" Source="$(var.MyInstallDir)\brotlicommon.dll" />
       </Component>
-      <Component Id="cbrotlidec" Directory="INSTALLFOLDER" Guid="{8B8DEF36-5810-4B64-944C-E18C99EF2A0E}">
+      <Component Id="cbrotlidec" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000031}">
         <File Id="fbrotlidec" KeyPath="yes" Source="$(var.MyInstallDir)\brotlidec.dll" />
       </Component>
-      <Component Id="cbrotlienc" Directory="INSTALLFOLDER" Guid="{50656B38-9511-4E9C-9ABC-690FB9A8E1A5}">
+      <Component Id="cbrotlienc" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000032}">
         <File Id="fbrotlienc" KeyPath="yes" Source="$(var.MyInstallDir)\brotlienc.dll" />
       </Component>
-      <Component Id="cbz2" Directory="INSTALLFOLDER" Guid="{0FA00203-CBBC-43D5-8E72-990267E18A16}">
+      <Component Id="cbz2" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000033}">
         <File Id="fbz2" KeyPath="yes" Source="$(var.MyInstallDir)\bz2.dll" />
       </Component>
-      <Component Id="cmpblend2d" Directory="INSTALLFOLDER" Guid="{19BEFD18-FEA7-4130-82EE-D460DC4C28BC}">
+      <Component Id="cmpblend2d" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000034}">
         <File Id="filblend2d" KeyPath="yes" Source="$(var.MyInstallDir)\blend2d.dll" />
       </Component>
-      <Component Id="cmpasmjit" Directory="INSTALLFOLDER" Guid="{E0C3FFC2-930D-4DD3-817F-C96ECDC49A40}">
+      <Component Id="cmpasmjit" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000035}">
         <File Id="filasmjit" KeyPath="yes" Source="$(var.MyInstallDir)\asmjit.dll" />
       </Component>
 
-      <Component Id="cmptransen" Directory="dir_translations" Guid="{9A96085A-079F-4DD6-B41E-8F854911D3D2}">
+      <Component Id="cmptransen" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000036}">
         <File Id="filtransen" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_en.qm" />
       </Component>
 
-      <Component Id="cmptransde" Directory="dir_translations" Guid="{B39F38CF-B6C0-47C3-8684-7B154654F435}">
+      <Component Id="cmptransde" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000037}">
         <File Id="filtransde" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_de.qm" />
       </Component>
 
-      <Component Id="cmptranscs" Directory="dir_translations" Guid="{CE00279C-8F80-4365-A368-10C2BD569795}">
+      <Component Id="cmptranscs" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000038}">
         <File Id="filtranscs" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_cs.qm" />
       </Component>
 
-      <Component Id="cmptranses" Directory="dir_translations" Guid="{8857D5F3-D960-4E33-95CF-8F13C300D0E6}">
+      <Component Id="cmptranses" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000039}">
         <File Id="filtranses" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_es.qm" />
       </Component>
 
-      <Component Id="cmptransko" Directory="dir_translations" Guid="{B959062A-9893-4891-A862-69DFA83E36FA}">
+      <Component Id="cmptransko" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000003A}">
         <File Id="filtransko" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_ko.qm" />
       </Component>
-      <Component Id="cmptransfr" Directory="dir_translations" Guid="{ADB92655-5718-4F73-B2B9-1F9F58ADE2EF}">
+      <Component Id="cmptransfr" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000003B}">
         <File Id="filtransfr" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_fr.qm" />
       </Component>
-      <Component Id="cmptransru" Directory="dir_translations" Guid="{994A80C7-F748-428C-A51F-4578A5698B7E}">
+      <Component Id="cmptransru" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000003C}">
         <File Id="filtransru" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_ru.qm" />
       </Component>
-      <Component Id="cmptranstr" Directory="dir_translations" Guid="{3C6E123C-3975-43DB-93F2-55EAF484F30E}">
+      <Component Id="cmptranstr" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000003D}">
         <File Id="filtranstr" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_tr.qm" />
       </Component>
-      <Component Id="cmptranszhcn" Directory="dir_translations" Guid="{6275178D-82EF-430A-8443-A01BFBCD9E09}">
+      <Component Id="cmptranszhcn" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000003E}">
         <File Id="filtranszhcn" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_zh_CN.qm" />
       </Component>
-      <Component Id="cmptranszhtw" Directory="dir_translations" Guid="{D9F7DADC-193E-4BB3-8CF0-B1D469ED79FF}">
+      <Component Id="cmptranszhtw" Directory="dir_translations" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000003F}">
         <File Id="filtranszhtw" KeyPath="yes" Source="$(var.MyInstallDir)\translations\PDF4QT_zh_TW.qm" />
       </Component>
 
-      <Component Id="cmpturbojpeg" Directory="INSTALLFOLDER" Guid="{F6E7CB0D-650B-4E2C-BE9F-FCD67446AFB2}">
+      <Component Id="cmpturbojpeg" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000040}">
         <File Id="filturbojpeg" KeyPath="yes" Source="$(var.MyInstallDir)\jpeg62.dll" />
       </Component>
 
@@ -267,11 +267,11 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
 
   <Fragment>
     <ComponentGroup Id="PDF4QT_Editor">
-      <Component Id="cmpPdf4QtEditor" Directory="INSTALLFOLDER" Guid="{52D3CF62-F556-4E7A-BCEB-75E5E65ED786}">
+      <Component Id="cmpPdf4QtEditor" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000041}">
         <File Id="filPdf4QtEditor" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtEditor.exe">
-          <Shortcut Id="PDF4QT_Editor_Shortcut" Directory="ProgramMenuDir" Name="PDF4QT Editor" Description="Advanced PDF editor" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VP_Icon.exe" IconIndex="0" Advertise="yes"/>
+          <Shortcut Id="PDF4QT_Editor_Shortcut" Directory="ProgramMenuDir" Name="VARGAS PDF PRO" Description="Advanced PDF editor" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VP_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
-        <ProgId Id='pdf4qt_default_editor.pdf' Description='PDF Document'>
+        <ProgId Id='vargas_pdf_default_editor.pdf' Description='PDF Document'>
           <Extension Id='pdf' ContentType='application/pdf'>
             <Verb Id='open' Command='Open' TargetFile='filPdf4QtEditor' Argument='"%1"' />
           </Extension>
@@ -286,11 +286,11 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
 
   <Fragment>
     <ComponentGroup Id="PDF4QT_Viewer">
-      <Component Id="cmpPdf4QtViewer" Directory="INSTALLFOLDER" Guid="{2D222775-6DA7-43E6-B212-3A142622190C}">
+      <Component Id="cmpPdf4QtViewer" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000042}">
         <File Id="filPdf4QtViewer" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtViewer.exe">
-          <Shortcut Id="PDF4QT_Viewer_Shortcut" Directory="ProgramMenuDir" Name="PDF4QT Viewer" Description="Simple PDF viewer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VL_Icon.exe" IconIndex="0" Advertise="yes"/>
+          <Shortcut Id="PDF4QT_Viewer_Shortcut" Directory="ProgramMenuDir" Name="VARGAS PDF Reader" Description="Simple PDF viewer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VL_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
-        <ProgId Id='pdf4qt_default_viewer.pdf' Description='PDF Document'>
+        <ProgId Id='vargas_pdf_default_viewer.pdf' Description='PDF Document'>
           <Extension Id='pdf' ContentType='application/pdf'>
             <Verb Id='open' Command='Open' TargetFile='filPdf4QtViewer' Argument='"%1"' />
           </Extension>
@@ -305,9 +305,9 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
 
   <Fragment>
     <ComponentGroup Id="PDF4QT_PageMaster">
-      <Component Id="cmpPdf4QtPageMaster" Directory="INSTALLFOLDER" Guid="{9D248BEE-BA78-4050-B362-0694B11AA326}">
+      <Component Id="cmpPdf4QtPageMaster" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000043}">
         <File Id="filPdf4QtPageMaster" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtPageMaster.exe">
-          <Shortcut Id="PDF4QT_DPO_Shortcut" Directory="ProgramMenuDir" Name="PDF4QT PageMaster" Description="PDF Document page organizer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_DPO_Icon.exe" IconIndex="0" Advertise="yes"/>
+          <Shortcut Id="PDF4QT_DPO_Shortcut" Directory="ProgramMenuDir" Name="VARGAS PDF Page Organizer" Description="PDF Document page organizer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_DPO_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
       </Component>
     </ComponentGroup>
@@ -319,9 +319,9 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
 
   <Fragment>
     <ComponentGroup Id="PDF4QT_Diff">
-      <Component Id="cmpPdf4QtDiff" Directory="INSTALLFOLDER" Guid="{067D40E9-4FAE-472D-BCC3-B92A23CA0028}">
+      <Component Id="cmpPdf4QtDiff" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000044}">
         <File Id="filPdf4QtDiff" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtDiff.exe">
-          <Shortcut Id="PDF4QT_DD_Shortcut" Directory="ProgramMenuDir" Name="PDF4QT Diff" Description="Compare two similar PDF documents" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_DD_Icon.exe" IconIndex="0" Advertise="yes"/>
+          <Shortcut Id="PDF4QT_DD_Shortcut" Directory="ProgramMenuDir" Name="VARGAS PDF Compare" Description="Compare two similar PDF documents" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_DD_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
       </Component>
     </ComponentGroup>
@@ -333,28 +333,28 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
 
   <Fragment>
     <ComponentGroup Id="PDF4QT_Editor_Plugins">
-      <Component Id="cmpAudioBookPlugin" Directory="dir_pdfplugins" Guid="{06D159D2-0F34-417E-9134-7E9195E697A0}">
+      <Component Id="cmpAudioBookPlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000045}">
         <File Id="filAudioBookPlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\AudioBookPlugin.dll" />
       </Component>
-      <Component Id="cmpDimensionsPlugin" Directory="dir_pdfplugins" Guid="{0D422903-CBDD-47CF-B7A9-6C829BD64717}">
+      <Component Id="cmpDimensionsPlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000046}">
         <File Id="filDimensionsPlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\DimensionsPlugin.dll" />
       </Component>
-      <Component Id="cmpObjectInspectorPlugin" Directory="dir_pdfplugins" Guid="{9058F5AB-6248-406D-8634-5657552DA6D2}">
+      <Component Id="cmpObjectInspectorPlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000047}">
         <File Id="filObjectInspectorPlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\ObjectInspectorPlugin.dll" />
       </Component>
-      <Component Id="cmpOutputPreviewPlugin" Directory="dir_pdfplugins" Guid="{054CE9AB-A1FA-45E2-A75E-1D4DDE76D156}">
+      <Component Id="cmpOutputPreviewPlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000048}">
         <File Id="filOutputPreviewPlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\OutputPreviewPlugin.dll" />
       </Component>
-      <Component Id="cmpRedactPlugin" Directory="dir_pdfplugins" Guid="{2B85C746-062F-4D93-9978-0E1206FF20C4}">
+      <Component Id="cmpRedactPlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000049}">
         <File Id="filRedactPlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\RedactPlugin.dll" />
       </Component>
-      <Component Id="cmpSoftProofingPlugin" Directory="dir_pdfplugins" Guid="{421A01AF-BB7F-467C-A3C6-ED9F41BABC02}">
+      <Component Id="cmpSoftProofingPlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000004A}">
         <File Id="filSoftProofingPlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\SoftProofingPlugin.dll" />
       </Component>
-      <Component Id="cmpSignaturePlugin" Directory="dir_pdfplugins" Guid="{BC0EA59D-3E89-402C-BB0A-93869214AB19}">
+      <Component Id="cmpSignaturePlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000004B}">
         <File Id="filSignaturePlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\SignaturePlugin.dll" />
       </Component>
-      <Component Id="cmpEditorPlugin" Directory="dir_pdfplugins" Guid="{FE5DC1D1-3320-43A7-BD4F-DCFB2A9DE039}">
+      <Component Id="cmpEditorPlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000004C}">
         <File Id="filEditorPlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\EditorPlugin.dll" />
       </Component>
     </ComponentGroup>
