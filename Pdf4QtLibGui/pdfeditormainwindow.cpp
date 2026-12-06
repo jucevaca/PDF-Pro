@@ -70,6 +70,11 @@
 #include <QtConcurrent/QtConcurrent>
 #include <QToolButton>
 #include <QActionGroup>
+#include <QStackedWidget>
+#include <QPushButton>
+#include <QPixmap>
+#include <QMimeData>
+#include <QFileInfo>
 
 #include "pdfdbgheap.h"
 
@@ -299,7 +304,52 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     ui->mainToolBar->addSeparator();
 
     m_programController->initialize(PDFProgramController::AllFeatures, this, this, m_actionManager, m_progress);
-    setCentralWidget(m_programController->getPdfWidget());
+    auto* workspace = new QStackedWidget(this);
+    workspace->setObjectName(QStringLiteral("vargoWorkspace"));
+    auto* welcome = new QWidget(workspace);
+    auto* welcomeLayout = new QVBoxLayout(welcome);
+    welcomeLayout->setContentsMargins(32, 24, 32, 24);
+    welcomeLayout->addStretch();
+    auto* logo = new QLabel(welcome);
+    logo->setAlignment(Qt::AlignCenter);
+    QPixmap artwork(QStringLiteral(":/vargo-logo.png"));
+    if (!artwork.isNull())
+        logo->setPixmap(artwork.scaled(340, 140, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    welcomeLayout->addWidget(logo);
+    auto* heading = new QLabel(tr("Welcome to VARGO PDF PRO"), welcome);
+    QFont headingFont = heading->font();
+    headingFont.setPointSize(22);
+    headingFont.setBold(true);
+    heading->setFont(headingFont);
+    heading->setAlignment(Qt::AlignCenter);
+    welcomeLayout->addWidget(heading);
+    auto* open = new QPushButton(tr("Open PDF"), welcome);
+    open->setMinimumHeight(40);
+    connect(open, &QPushButton::clicked, ui->actionOpen, &QAction::trigger);
+    welcomeLayout->addWidget(open, 0, Qt::AlignHCenter);
+    auto* hint = new QLabel(tr("Or drag and drop a PDF file here"), welcome);
+    hint->setAlignment(Qt::AlignCenter);
+    welcomeLayout->addWidget(hint);
+    auto* recentHeading = new QLabel(tr("Recent documents"), welcome);
+    recentHeading->setAlignment(Qt::AlignCenter);
+    welcomeLayout->addWidget(recentHeading);
+    for (QAction* action : m_programController->getRecentFileManager()->getActions())
+    {
+        auto* recent = new QToolButton(welcome);
+        recent->setDefaultAction(action);
+        recent->setToolButtonStyle(Qt::ToolButtonTextOnly);
+        recent->setVisible(action->isVisible());
+        connect(action, &QAction::changed, recent, [recent, action]() {
+            recent->setVisible(action->isVisible());
+            recent->setToolTip(action->data().toString());
+        });
+        welcomeLayout->addWidget(recent, 0, Qt::AlignHCenter);
+    }
+    welcomeLayout->addStretch();
+    workspace->addWidget(welcome);
+    workspace->addWidget(m_programController->getPdfWidget());
+    workspace->setCurrentIndex(m_programController->getDocument() ? 1 : 0);
+    setCentralWidget(workspace);
     setFocusProxy(m_programController->getPdfWidget());
 
     m_sidebarWidget = new PDFSidebarWidget(m_programController->getPdfWidget()->getDrawWidgetProxy(), m_programController->getTextToSpeech(), m_programController->getCertificateStore(), m_programController->getBookmarkManager(), m_programController->getSettings(), true, this);
@@ -522,6 +572,9 @@ void PDFEditorMainWindow::setStatusBarMessage(QString message, int time)
 
 void PDFEditorMainWindow::setDocument(const pdf::PDFModifiedDocument& document)
 {
+    if (auto* workspace = qobject_cast<QStackedWidget*>(centralWidget()))
+        workspace->setCurrentIndex(document ? 1 : 0);
+
     if (m_sidebarWidget)
     {
         m_sidebarWidget->setDocument(document, *m_programController->getSignatures());
@@ -623,7 +676,7 @@ void PDFEditorMainWindow::dropEvent(QDropEvent* event)
     if (event->mimeData()->hasUrls())
     {
         QList<QUrl> urls = event->mimeData()->urls();
-        if (urls.size() == 1)
+        if (urls.size() == 1 && urls.front().isLocalFile() && QFileInfo(urls.front().toLocalFile()).isFile() && QFileInfo(urls.front().toLocalFile()).suffix().compare(QStringLiteral("pdf"), Qt::CaseInsensitive) == 0)
         {
             m_programController->openDocument(urls.front().toLocalFile());
             event->acceptProposedAction();
