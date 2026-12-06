@@ -104,20 +104,15 @@ int main(int argc, char *argv[])
 
     pdf::PDFWidgetUtils::setDarkTheme(isLightGui, isDarkGui);
 
-    QIcon appIcon(":/app-icon.svg");
+    QIcon appIcon(":/vargo-logo.png");
     QApplication::setWindowIcon(appIcon);
 
-    QPixmap splashImage(640, 320);
-    splashImage.fill(QColor("#102B50"));
-    {
-        QPainter painter(&splashImage);
-        painter.setRenderHint(QPainter::Antialiasing);
-        appIcon.paint(&painter, QRect(270, 36, 100, 100));
-        painter.setPen(Qt::white);
-        painter.setFont(QFont("Segoe UI", 26, QFont::Bold));
-        painter.drawText(QRect(0, 150, 640, 62), Qt::AlignCenter, QStringLiteral("VARGO PDF PRO"));
-        painter.setFont(QFont("Segoe UI", 12));
-        painter.drawText(QRect(0, 220, 640, 40), Qt::AlignCenter, QStringLiteral("VARGO | Powered by PDF4QT"));
+    QPixmap splashImage(":/vargo-splash.png");
+    if (splashImage.isNull()) {
+        splashImage = QPixmap(640, 320);
+        splashImage.fill(QColor("#102B50"));
+    } else {
+        splashImage = splashImage.scaled(720, 420, Qt::KeepAspectRatio, Qt::SmoothTransformation);
     }
     QSplashScreen splash(splashImage);
     splash.show();
