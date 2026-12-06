@@ -193,6 +193,10 @@ jobs:
           echo "VSCMD_ARG_TGT_ARCH=$arch" >> $env:GITHUB_ENV
           echo "MSVC_REDISTRIBUTABLES_PATH=$($redistDir.FullName)" >> $env:GITHUB_ENV
 
+      - name: Prepare VARGAS Windows icons
+        working-directory: pdf4qt
+        run: python branding/prepare_windows_icons.py
+
       - name: Build project
         working-directory: pdf4qt
         run: |
