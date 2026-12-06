@@ -31,6 +31,7 @@
 #include <QApplication>
 #include <QCommandLineParser>
 #include "../branding/vargoappearance.h"
+#include "../branding/vargotools.h"
 
 int main(int argc, char *argv[])
 {
@@ -97,6 +98,7 @@ int main(int argc, char *argv[])
     QApplication::setWindowIcon(appIcon);
 
     pdfviewer::PDFViewerMainWindow mainWindow;
+    installVargoTools(mainWindow, false);
     applyVargoAppearance(mainWindow);
     mainWindow.show();
 
