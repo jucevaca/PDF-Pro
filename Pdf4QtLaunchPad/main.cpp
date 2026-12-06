@@ -64,7 +64,7 @@ int main(int argc, char *argv[])
     pdf::PDFApplicationTranslator translator;
     translator.installTranslator();
 
-    QIcon appIcon(":/app-icon.svg");
+    QIcon appIcon(":/vargo-logo.png");
     QApplication::setWindowIcon(appIcon);
 
     LaunchDialog mainWindow(nullptr);
