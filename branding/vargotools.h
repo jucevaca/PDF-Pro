@@ -10,6 +10,12 @@
 #include <QMenuBar>
 #include <QMenu>
 #include <QLabel>
+#include <QTabWidget>
+#include <QHBoxLayout>
+#include <QScrollArea>
+#include <QSizePolicy>
+#include <QFont>
+#include <initializer_list>
 
 inline void installVargoTools(QMainWindow& window, bool editor)
 {
@@ -72,4 +78,56 @@ inline void installVargoTools(QMainWindow& window, bool editor)
     window.addToolBar(Qt::TopToolBarArea, quick);
     if (auto* view = window.findChild<QMenu*>(QStringLiteral("menuView")))
         view->addAction(quick->toggleViewAction());
+
+    // Keep the original menus available and mirror their actions in a tabbed ribbon.
+    auto* ribbon = new QToolBar(tr("Ribbon"), &window);
+    ribbon->setObjectName(QStringLiteral("vargoRibbon"));
+    ribbon->setAllowedAreas(Qt::TopToolBarArea);
+    ribbon->setMovable(false);
+    auto* tabs = new QTabWidget(ribbon);
+    tabs->setDocumentMode(true);
+    tabs->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    auto category = [&](const char* label, std::initializer_list<const char*> names) {
+        auto* scroll = new QScrollArea(tabs);
+        scroll->setWidgetResizable(true);
+        scroll->setFrameShape(QFrame::NoFrame);
+        scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        auto* page = new QWidget(scroll);
+        auto* row = new QHBoxLayout(page);
+        row->setContentsMargins(6, 4, 6, 4);
+        row->setSpacing(6);
+        int count = 0;
+        for (const char* name : names) {
+            auto* action = window.findChild<QAction*>(QString::fromLatin1(name));
+            if (!action) continue;
+            auto* button = new QToolButton(page);
+            button->setDefaultAction(action);
+            button->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+            button->setIconSize(QSize(24, 24));
+            button->setMinimumHeight(58);
+            row->addWidget(button);
+            ++count;
+        }
+        row->addStretch();
+        scroll->setWidget(page);
+        scroll->setMinimumHeight(90);
+        if (count) tabs->addTab(scroll, tr(label));
+        else delete scroll;
+    };
+    category("Home", {"actionOpen", "actionSave", "actionSave_As", "actionPrint", "actionFind", "actionUndo", "actionRedo"});
+    category("View", {"actionFitPage", "actionFitWidth", "actionZoom_In", "actionZoom_Out", "actionRotateLeft", "actionRotateRight", "actionFullscreenMode"});
+    category("Text", {"actionSelectText", "actionSelectTable", "actionSelectTextAll", "actionCopyText"});
+    if (editor) {
+        category("Review", {"actionCreateTextHighlight", "actionCreateTextUnderline", "actionCreateTextStrikeout", "actionStickyNoteComment", "actionDeleteAnnotation"});
+        category("Insert", {"actionInlineText", "actionCreateHyperlink", "actionInsertPageNumbers", "actionCreateRectangle", "actionCreateEllipse", "actionCreateFreehandCurve"});
+        category("OCR", {"actionRecognizeText", "actionPrepareScannedPages", "actionBatchRecognizeText", "actionManageOCRLanguages"});
+        category("Optimize", {"actionOptimize", "actionOptimizeImages", "actionCreateBitonalDocument", "actionRender_to_Images"});
+        category("Protect", {"actionEncryption", "actionSanitize", "actionRemoveExternalLinks", "actionCertificateManager"});
+    }
+    ribbon->addWidget(tabs);
+    window.addToolBarBreak(Qt::TopToolBarArea);
+    window.addToolBar(Qt::TopToolBarArea, ribbon);
+    if (auto* view = window.findChild<QMenu*>(QStringLiteral("menuView")))
+        view->addAction(ribbon->toggleViewAction());
+
 }
