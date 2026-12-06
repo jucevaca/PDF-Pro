@@ -30,6 +30,7 @@
 
 #include <QApplication>
 #include <QCommandLineParser>
+#include "../branding/vargoappearance.h"
 
 int main(int argc, char *argv[])
 {
@@ -96,6 +97,7 @@ int main(int argc, char *argv[])
     QApplication::setWindowIcon(appIcon);
 
     pdfviewer::PDFViewerMainWindow mainWindow;
+    applyVargoAppearance(mainWindow);
     mainWindow.show();
 
     QStringList arguments = parser.positionalArguments();
