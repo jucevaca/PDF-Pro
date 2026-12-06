@@ -49,9 +49,9 @@ int main(int argc, char *argv[])
     QApplication application(argc, argv);
 
     QCoreApplication::setOrganizationName("VARGO");
-    QCoreApplication::setApplicationName("VARGAS PDF PRO");
+    QCoreApplication::setApplicationName("VARGO PDF PRO");
     QCoreApplication::setApplicationVersion(pdf::PDF_LIBRARY_VERSION);
-    QApplication::setApplicationDisplayName(QApplication::translate("Application", "VARGAS PDF PRO"));
+    QApplication::setApplicationDisplayName(QApplication::translate("Application", "VARGO PDF PRO"));
 
     QCommandLineOption noDrm("no-drm", "Disable DRM settings of documents.");
     QCommandLineOption lightGui("theme-light", "Use a light theme for the GUI.");
@@ -115,7 +115,7 @@ int main(int argc, char *argv[])
         appIcon.paint(&painter, QRect(270, 36, 100, 100));
         painter.setPen(Qt::white);
         painter.setFont(QFont("Segoe UI", 26, QFont::Bold));
-        painter.drawText(QRect(0, 150, 640, 62), Qt::AlignCenter, QStringLiteral("VARGAS PDF PRO"));
+        painter.drawText(QRect(0, 150, 640, 62), Qt::AlignCenter, QStringLiteral("VARGO PDF PRO"));
         painter.setFont(QFont("Segoe UI", 12));
         painter.drawText(QRect(0, 220, 640, 40), Qt::AlignCenter, QStringLiteral("VARGO | Powered by PDF4QT"));
     }
