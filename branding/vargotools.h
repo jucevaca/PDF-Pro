@@ -15,6 +15,7 @@
 #include <QScrollArea>
 #include <QSizePolicy>
 #include <QFont>
+#include <QStyle>
 #include <initializer_list>
 
 inline void installVargoTools(QMainWindow& window, bool editor)
@@ -68,16 +69,12 @@ inline void installVargoTools(QMainWindow& window, bool editor)
         view->addAction(dock->toggleViewAction());
     }
 
-    auto* quick = new QToolBar(tr("Quick access"), &window);
-    quick->setObjectName(QStringLiteral("vargoQuickAccess"));
-    quick->setMovable(true);
-    for (const char* name : {"actionOpen", "actionSave", "actionPrint", "actionFind", "actionFitPage", "actionFitWidth"}) {
-        if (auto* action = window.findChild<QAction*>(QString::fromLatin1(name)))
-            quick->addAction(action);
+    // Preserve the original toolbar (page and zoom controls), but hide it by default.
+    if (auto* standard = window.findChild<QToolBar*>(QStringLiteral("mainToolBar"))) {
+        standard->hide();
+        if (auto* view = window.findChild<QMenu*>(QStringLiteral("menuView")))
+            view->addAction(standard->toggleViewAction());
     }
-    window.addToolBar(Qt::TopToolBarArea, quick);
-    if (auto* view = window.findChild<QMenu*>(QStringLiteral("menuView")))
-        view->addAction(quick->toggleViewAction());
 
     // Keep the original menus available and mirror their actions in a tabbed ribbon.
     auto* ribbon = new QToolBar(tr("Ribbon"), &window);
@@ -114,8 +111,17 @@ inline void installVargoTools(QMainWindow& window, bool editor)
         if (count) tabs->addTab(scroll, tr(label));
         else delete scroll;
     };
+    // Use scalable platform icons for core navigation where appropriate.
+    const auto setIcon = [&](const char* name, QStyle::StandardPixmap icon) {
+        if (auto* action = window.findChild<QAction*>(QString::fromLatin1(name)))
+            action->setIcon(window.style()->standardIcon(icon));
+    };
+    setIcon("actionOpen", QStyle::SP_DialogOpenButton);
+    setIcon("actionSave", QStyle::SP_DialogSaveButton);
+    setIcon("actionGoToNextPage", QStyle::SP_ArrowRight);
+    setIcon("actionGoToPreviousPage", QStyle::SP_ArrowLeft);
     category("Home", {"actionOpen", "actionSave", "actionSave_As", "actionPrint", "actionFind", "actionUndo", "actionRedo"});
-    category("View", {"actionFitPage", "actionFitWidth", "actionZoom_In", "actionZoom_Out", "actionRotateLeft", "actionRotateRight", "actionFullscreenMode"});
+    category("View", {"actionFitPage", "actionFitWidth", "actionZoom_In", "actionZoom_Out", "actionRotateLeft", "actionRotateRight", "actionFullscreenMode", "actionGoToPreviousPage", "actionGoToNextPage"});
     category("Text", {"actionSelectText", "actionSelectTable", "actionSelectTextAll", "actionCopyText"});
     if (editor) {
         category("Review", {"actionCreateTextHighlight", "actionCreateTextUnderline", "actionCreateTextStrikeout", "actionStickyNoteComment", "actionDeleteAnnotation"});
