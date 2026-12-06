@@ -5,6 +5,9 @@ on:
   push:
     branches: [development]
     paths:
+      - '.github/workflows/WindowsInstall.yml'
+      - 'UnitTests/CMakeLists.txt'
+      - 'UnitTests/tst_ocrtest.cpp'
       - 'Pdf4QtEditorPlugins/SignaturePlugin/**'
       - 'Pdf4QtLibWidgets/sources/pdfpagecontentelements.*'
       - 'Pdf4QtLibWidgets/sources/pdfpagecontenteditortools.*'
