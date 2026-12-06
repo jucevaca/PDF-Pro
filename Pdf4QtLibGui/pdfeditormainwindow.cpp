@@ -324,6 +324,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     heading->setAlignment(Qt::AlignCenter);
     welcomeLayout->addWidget(heading);
     auto* open = new QPushButton(tr("Open PDF"), welcome);
+    open->setObjectName(QStringLiteral("vargoOpenPdf"));
     open->setMinimumHeight(40);
     connect(open, &QPushButton::clicked, ui->actionOpen, &QAction::trigger);
     welcomeLayout->addWidget(open, 0, Qt::AlignHCenter);
@@ -350,7 +351,7 @@ PDFEditorMainWindow::PDFEditorMainWindow(QWidget* parent) :
     workspace->addWidget(m_programController->getPdfWidget());
     workspace->setCurrentIndex(m_programController->getDocument() ? 1 : 0);
     setCentralWidget(workspace);
-    setFocusProxy(m_programController->getPdfWidget());
+    setFocusProxy(workspace->currentWidget());
 
     m_sidebarWidget = new PDFSidebarWidget(m_programController->getPdfWidget()->getDrawWidgetProxy(), m_programController->getTextToSpeech(), m_programController->getCertificateStore(), m_programController->getBookmarkManager(), m_programController->getSettings(), true, this);
     m_sidebarDockWidget = new QDockWidget(tr("&Sidebar"), this);
@@ -572,8 +573,10 @@ void PDFEditorMainWindow::setStatusBarMessage(QString message, int time)
 
 void PDFEditorMainWindow::setDocument(const pdf::PDFModifiedDocument& document)
 {
-    if (auto* workspace = qobject_cast<QStackedWidget*>(centralWidget()))
+    if (auto* workspace = qobject_cast<QStackedWidget*>(centralWidget())) {
         workspace->setCurrentIndex(document ? 1 : 0);
+        setFocusProxy(workspace->currentWidget());
+    }
 
     if (m_sidebarWidget)
     {
