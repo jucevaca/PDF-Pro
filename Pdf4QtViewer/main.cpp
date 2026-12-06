@@ -94,7 +94,7 @@ int main(int argc, char *argv[])
 
     pdf::PDFWidgetUtils::setDarkTheme(isLightGui, isDarkGui);
 
-    QIcon appIcon(":/app-icon.svg");
+    QIcon appIcon(":/vargo-logo.png");
     QApplication::setWindowIcon(appIcon);
 
     pdfviewer::PDFViewerMainWindow mainWindow;
