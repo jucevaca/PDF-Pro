@@ -1,9 +1,9 @@
-name: VARGAS Windows smoke test
+name: VARGO Windows smoke test
 on:
   workflow_dispatch:
   push:
     branches: [development]
-    paths: ['.github/workflows/vargas-windows-smoke.yml']
+    paths: ['.github/workflows/vargo-windows-smoke.yml']
 permissions:
   contents: read
   actions: read
@@ -25,11 +25,11 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $msi = Get-ChildItem artifact -Recurse -Filter *.msi | Select-Object -First 1
           if (!$msi) { throw 'MSI not found' }
-          $log = Join-Path $env:RUNNER_TEMP 'vargas-install.log'
+          $log = Join-Path $env:RUNNER_TEMP 'vargo-install.log'
           $p = Start-Process msiexec.exe -ArgumentList "/i `"$($msi.FullName)`" /qn /norestart /L*v `"$log`"" -Wait -PassThru
           if ($p.ExitCode -notin @(0,3010)) { Get-Content $log -Tail 100; throw "MSI exit $($p.ExitCode)" }
           try {
-            $roots = @("$env:ProgramFiles\VARGAS PDF PRO", "${env:ProgramFiles(x86)}\VARGAS PDF PRO")
+            $roots = @("$env:ProgramFiles\VARGO PDF PRO", "${env:ProgramFiles(x86)}\VARGO PDF PRO")
             $root = $roots | Where-Object { Test-Path (Join-Path $_ 'Pdf4QtEditor.exe') } | Select-Object -First 1
             if (!$root) { throw 'Installed editor not found' }
             foreach ($exe in @('Pdf4QtEditor.exe','Pdf4QtViewer.exe')) {
@@ -54,5 +54,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: vargas-install-log
-          path: ${{ runner.temp }}/vargas-install.log
+          name: vargo-install-log
+          path: ${{ runner.temp }}/vargo-install.log
