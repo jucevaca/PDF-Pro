@@ -401,7 +401,7 @@ set_target_properties(UnitTestsOCR PROPERTIES
 if(PDF4QT_OCR_REQUIRED)
     target_compile_definitions(UnitTestsOCR PRIVATE PDF4QT_OCR_TESTS_REQUIRED)
 endif()
-add_test(NAME UnitTestsOCR COMMAND UnitTestsOCR -o -,txt -v1)
+add_test(NAME UnitTestsOCR COMMAND UnitTestsOCR -o "${CMAKE_BINARY_DIR}/UnitTestsOCR.log,txt" -v2)
 set_tests_properties(UnitTestsOCR PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;PDF4QT_OCR_DATA_DIRECTORY=${PDF4QT_OCR_BUILD_DATA_DIR}")
 
 if(NOT PDF4QT_BUILD_ONLY_CORE_LIBRARY)

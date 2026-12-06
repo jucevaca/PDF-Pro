@@ -223,7 +223,12 @@ jobs:
         working-directory: pdf4qt
         run: |
           export PATH="$PWD/build/install/usr/bin:$VCPKG_INSTALLED_DIR/$VCPKG_TRIPLET/bin:$PATH"
-          ctest --test-dir build -C Release --output-on-failure --no-tests=error
+          test_status=0
+          ctest --test-dir build -C Release --output-on-failure --no-tests=error || test_status=$?
+          if [ "$test_status" -ne 0 ] && [ -f build/UnitTestsOCR.log ]; then
+            cat build/UnitTestsOCR.log
+          fi
+          exit "$test_status"
 
       # The generator of Visual Studio is multi-configuration, the configuration is given by --config. The check
       # of the installed binaries is the real guarantee: a debug build (also a debug Qt) links the debug runtime.
