@@ -1,9 +1,11 @@
 name: VARGO Windows smoke test
 on:
   workflow_dispatch:
-  push:
-    branches: [development]
-    paths: ['.github/workflows/vargo-windows-smoke.yml']
+    inputs:
+      build_run_id:
+        description: Windows_MSI run ID for the new VARGO build
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
@@ -15,8 +17,8 @@ jobs:
       - name: Download existing branded MSI
         uses: actions/download-artifact@v4
         with:
-          name: JakubMelka.PDF4QT_1.7.1.0.msi
-          run-id: 47683518648
+          pattern: VARGO-PDF-PRO-*.msi
+          run-id: ${{ inputs.build_run_id }}
           github-token: ${{ github.token }}
           path: artifact
       - name: Install and launch applications
