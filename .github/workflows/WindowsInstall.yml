@@ -195,7 +195,10 @@ jobs:
 
       - name: Prepare VARGO Windows icons
         working-directory: pdf4qt
-        run: python branding/prepare_windows_icons.py
+        run: |
+          python -m pip install Pillow==12.0.0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python branding/prepare_windows_icons.py
 
       - name: Build project
         working-directory: pdf4qt
@@ -268,6 +271,7 @@ jobs:
         working-directory: pdf4qt\build\WixInstaller
         shell: pwsh
         run: |
+          Copy-Item ..\..\WixInstaller\vargo-*.bmp .
           candle -v -d"SolutionDir=." -d"SolutionExt=.sln" -d"SolutionFileName=PDF4QT.sln" -d"SolutionName=PDF4QT" -d"SolutionPath=PDF4QT.sln" -d"Configuration=Release" -d"OutDir=bin\Release\" -d"Platform=x86" -d"ProjectDir=." -d"ProjectExt=.wixproj" -d"ProjectFileName=PDF4QT.wixproj" -d"ProjectName=PDF4QT" -d"ProjectPath=PDF4QT.wixproj" -d"TargetDir=bin\Release\" -d"TargetExt=.msi" -d"TargetFileName=${{ env.msipackagefilename }}" -d"TargetName=PDF4QT" -d"TargetPath=bin\Release\${{ env.msipackagefilename }}" -out obj\Release\ -arch x86 -ext "${{ env.wixuiextpath }}" Product.wxs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Light -v -out ${{ github.workspace }}\pdf4qt\build\install\${{ env.msipackagefilename }} -pdbout .\bin\Release\PDF4QT.wixpdb -cultures:null -ext "${{ env.wixuiextpath }}" -contentsfile obj\Release\PDF4QT.wixproj.BindContentsFileListnull.txt -outputsfile obj\Release\PDF4QT.wixproj.BindOutputsFileListnull.txt -builtoutputsfile obj\Release\PDF4QT.wixproj.BindBuiltOutputsFileListnull.txt -wixprojectfile .\PDF4QT.wixproj obj\Release\Product.wixobj
