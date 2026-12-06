@@ -1,0 +1,58 @@
+name: VARGAS Windows smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/vargas-windows-smoke.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Download existing branded MSI
+        uses: actions/download-artifact@v4
+        with:
+          name: JakubMelka.PDF4QT_1.7.1.0.msi
+          run-id: 47683518648
+          github-token: ${{ github.token }}
+          path: artifact
+      - name: Install and launch applications
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $msi = Get-ChildItem artifact -Recurse -Filter *.msi | Select-Object -First 1
+          if (!$msi) { throw 'MSI not found' }
+          $log = Join-Path $env:RUNNER_TEMP 'vargas-install.log'
+          $p = Start-Process msiexec.exe -ArgumentList "/i `"$($msi.FullName)`" /qn /norestart /L*v `"$log`"" -Wait -PassThru
+          if ($p.ExitCode -notin @(0,3010)) { Get-Content $log -Tail 100; throw "MSI exit $($p.ExitCode)" }
+          try {
+            $roots = @("$env:ProgramFiles\VARGAS PDF PRO", "${env:ProgramFiles(x86)}\VARGAS PDF PRO")
+            $root = $roots | Where-Object { Test-Path (Join-Path $_ 'Pdf4QtEditor.exe') } | Select-Object -First 1
+            if (!$root) { throw 'Installed editor not found' }
+            foreach ($exe in @('Pdf4QtEditor.exe','Pdf4QtViewer.exe')) {
+              $path = Join-Path $root $exe
+              if (!(Test-Path $path)) { throw "Missing $exe" }
+              $proc = Start-Process $path -PassThru
+              try {
+                Start-Sleep -Seconds 12
+                $proc.Refresh()
+                if ($proc.HasExited) { throw "$exe exited early: $($proc.ExitCode)" }
+                Write-Host "$exe remained running; window title: $($proc.MainWindowTitle)"
+                if (!$proc.Responding) { throw "$exe is not responding" }
+              } finally {
+                if (!$proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+              }
+            }
+          } finally {
+            $u = Start-Process msiexec.exe -ArgumentList "/x `"$($msi.FullName)`" /qn /norestart" -Wait -PassThru
+            if ($u.ExitCode -notin @(0,3010)) { throw "Uninstall exit $($u.ExitCode)" }
+          }
+      - name: Preserve installation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vargas-install-log
+          path: ${{ runner.temp }}/vargas-install.log
