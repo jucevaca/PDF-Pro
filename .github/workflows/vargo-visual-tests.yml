@@ -1,0 +1,79 @@
+name: VARGO Visual Tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [development]
+    paths: ['.github/workflows/vargo-visual-tests.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  screenshots:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: VARGO-PDF-PRO-1.7.1.0.msi
+          run-id: 47691058891
+          github-token: ${{ github.token }}
+          path: artifact
+      - name: Install and capture actual application
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $msi = Get-ChildItem artifact -Recurse -Filter *.msi | Select-Object -First 1
+          if (!$msi) { throw 'MSI missing' }
+          $p = Start-Process msiexec.exe -ArgumentList "/i `"$($msi.FullName)`" /qn /norestart" -Wait -PassThru
+          if ($p.ExitCode -notin @(0,3010)) { throw "Install failed: $($p.ExitCode)" }
+          $roots = @("$env:ProgramFiles\VARGO PDF PRO", "${env:ProgramFiles(x86)}\VARGO PDF PRO")
+          $root = $roots | Where-Object { Test-Path (Join-Path $_ 'Pdf4QtEditor.exe') } | Select-Object -First 1
+          if (!$root) { throw 'Editor missing' }
+          New-Item -ItemType Directory -Force screenshots | Out-Null
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type @'
+          using System;
+          using System.Runtime.InteropServices;
+          public class WinCapture {
+            [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);
+            [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint flags);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            [StructLayout(LayoutKind.Sequential)] public struct RECT {public int Left, Top, Right, Bottom;}
+          }
+          '@
+          foreach ($theme in @('light','dark')) {
+            $proc = Start-Process (Join-Path $root 'Pdf4QtEditor.exe') -ArgumentList "--theme-$theme" -PassThru
+            try {
+              for ($i=0; $i -lt 30; $i++) {
+                Start-Sleep -Seconds 1
+                $proc.Refresh()
+                if ($proc.HasExited) { throw "Editor exited: $($proc.ExitCode)" }
+                if ($proc.MainWindowHandle -ne 0) { break }
+              }
+              Start-Sleep -Seconds 4
+              $proc.Refresh()
+              $h = $proc.MainWindowHandle
+              if ($h -eq 0) { throw 'No desktop window available' }
+              [WinCapture]::ShowWindow($h,3) | Out-Null
+              [WinCapture]::SetForegroundWindow($h) | Out-Null
+              Start-Sleep -Seconds 3
+              $rect = New-Object WinCapture+RECT
+              if (![WinCapture]::GetWindowRect($h,[ref]$rect)) { throw 'Cannot determine window dimensions' }
+              $bmp = [System.Drawing.Bitmap]::new(($rect.Right-$rect.Left),($rect.Bottom-$rect.Top))
+              $g = [System.Drawing.Graphics]::FromImage($bmp)
+              $dc = $g.GetHdc()
+              try { $ok = [WinCapture]::PrintWindow($h,$dc,2) } finally { $g.ReleaseHdc($dc); $g.Dispose() }
+              if (!$ok) { $bmp.Dispose(); throw 'PrintWindow failed' }
+              $bmp.Save((Join-Path (Get-Location) "screenshots\editor-$theme.png"),[System.Drawing.Imaging.ImageFormat]::Png)
+              $bmp.Dispose()
+              Write-Host "Captured $theme : $($proc.MainWindowTitle)"
+            } finally { if (!$proc.HasExited) { Stop-Process -Id $proc.Id -Force } }
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VARGO-real-screenshots
+          path: screenshots/*.png
+          if-no-files-found: error
