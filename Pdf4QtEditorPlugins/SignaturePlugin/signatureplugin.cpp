@@ -189,6 +189,12 @@ std::vector<QAction*> SignaturePlugin::getActions() const
     std::vector<QAction*> result;
 
     result.push_back(m_actions[Activate]);
+    result.push_back(nullptr);
+    result.push_back(m_actions[FreehandCurve]);
+    result.push_back(m_actions[Text]);
+    result.push_back(m_actions[SvgImage]);
+    result.push_back(m_actions[Clear]);
+    result.push_back(nullptr);
     result.push_back(m_actions[SignElectronically]);
     result.push_back(m_actions[SignDigitally]);
     result.push_back(m_actions[Certificates]);
