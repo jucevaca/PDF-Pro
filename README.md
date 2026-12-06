@@ -1,3 +1,9 @@
+# VARGAS PDF PRO
+
+VARGAS PDF PRO is a VARGO-branded derivative of PDF4QT. Development is conducted on the `development` branch; the `master` branch preserves the upstream baseline. Original copyright and third-party license obligations remain applicable. This branch is not yet a validated release.
+
+## Upstream project documentation
+
 [![CI](https://github.com/JakubMelka/PDF4QT/actions/workflows/ci.yml/badge.svg)](https://github.com/JakubMelka/PDF4QT/actions/workflows/ci.yml)
 
 # PDF4QT
