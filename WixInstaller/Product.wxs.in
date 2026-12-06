@@ -11,6 +11,8 @@
     <MediaTemplate EmbedCab="yes" />
 
     <WixVariable Id="WixUILicenseRtf" Value="explic.rtf" />
+    <WixVariable Id="WixUIBannerBmp" Value="vargo-banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="vargo-dialog.bmp" />
 
     <Feature Id="feature_PDF4QT_Framework" Title="VARGO PDF PRO" Level="1" ConfigurableDirectory="INSTALLFOLDER" Absent="disallow" AllowAdvertise="no" Display="expand" Description="Framework libraries and other data files required to run all other programs.">
       <ComponentGroupRef Id="PDF4QT_Framework" />
