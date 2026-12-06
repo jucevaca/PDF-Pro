@@ -4,15 +4,15 @@
   <!-- 1 when the OCR support is built (PDF4QT_ENABLE_OCR of CMake), otherwise 0: the OCR components are left out -->
   <?define PDF4QT_ENABLE_OCR="${PDF4QT_WIX_OCR}" ?>
 
-  <Product Id="*" Name="VARGAS PDF PRO" Language="1033" Version="${PDF4QT_VERSION}" Manufacturer="VARGO" UpgradeCode="b4ab8ed8-5b20-4a9c-92b1-5e65bd37f174">
+  <Product Id="*" Name="VARGO PDF PRO" Language="1033" Version="${PDF4QT_VERSION}" Manufacturer="VARGO" UpgradeCode="b4ab8ed8-5b20-4a9c-92b1-5e65bd37f174">
     <Package Id="*" InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Manufacturer="VARGO" Keywords="pdf,editor,viewer" />
 
-    <MajorUpgrade DowngradeErrorMessage="A newer version of VARGAS PDF PRO is already installed." />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of VARGO PDF PRO is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
     <WixVariable Id="WixUILicenseRtf" Value="explic.rtf" />
 
-    <Feature Id="feature_PDF4QT_Framework" Title="VARGAS PDF PRO" Level="1" ConfigurableDirectory="INSTALLFOLDER" Absent="disallow" AllowAdvertise="no" Display="expand" Description="Framework libraries and other data files required to run all other programs.">
+    <Feature Id="feature_PDF4QT_Framework" Title="VARGO PDF PRO" Level="1" ConfigurableDirectory="INSTALLFOLDER" Absent="disallow" AllowAdvertise="no" Display="expand" Description="Framework libraries and other data files required to run all other programs.">
       <ComponentGroupRef Id="PDF4QT_Framework" />
       <ComponentRef Id="ProgramMenuDir" />
 
@@ -43,11 +43,11 @@
   <Fragment>
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="ProgramFilesFolder">
-        <Directory Id="INSTALLFOLDER" Name="VARGAS PDF PRO" />
+        <Directory Id="INSTALLFOLDER" Name="VARGO PDF PRO" />
       </Directory>
       <Directory Id="DesktopFolder" Name="Desktop"/>
       <Directory Id="ProgramMenuFolder" Name="Programs">
-        <Directory Id="ProgramMenuDir" Name="VARGAS PDF PRO">
+        <Directory Id="ProgramMenuDir" Name="VARGO PDF PRO">
           <Component Id="ProgramMenuDir" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000001}">
             <RemoveFolder Id="ProgramMenuDir" On="uninstall" />
             <RegistryValue Root="HKMU" Key="Software\[Manufacturer]\[ProductName]" Type="string" Value="" KeyPath="yes" />
@@ -269,9 +269,9 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
     <ComponentGroup Id="PDF4QT_Editor">
       <Component Id="cmpPdf4QtEditor" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000041}">
         <File Id="filPdf4QtEditor" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtEditor.exe">
-          <Shortcut Id="PDF4QT_Editor_Shortcut" Directory="ProgramMenuDir" Name="VARGAS PDF PRO" Description="Advanced PDF editor" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VP_Icon.exe" IconIndex="0" Advertise="yes"/>
+          <Shortcut Id="PDF4QT_Editor_Shortcut" Directory="ProgramMenuDir" Name="VARGO PDF PRO" Description="Advanced PDF editor" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VP_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
-        <ProgId Id='vargas_pdf_default_editor.pdf' Description='PDF Document'>
+        <ProgId Id='vargo_pdf_default_editor.pdf' Description='PDF Document'>
           <Extension Id='pdf' ContentType='application/pdf'>
             <Verb Id='open' Command='Open' TargetFile='filPdf4QtEditor' Argument='"%1"' />
           </Extension>
@@ -288,9 +288,9 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
     <ComponentGroup Id="PDF4QT_Viewer">
       <Component Id="cmpPdf4QtViewer" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000042}">
         <File Id="filPdf4QtViewer" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtViewer.exe">
-          <Shortcut Id="PDF4QT_Viewer_Shortcut" Directory="ProgramMenuDir" Name="VARGAS PDF Reader" Description="Simple PDF viewer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VL_Icon.exe" IconIndex="0" Advertise="yes"/>
+          <Shortcut Id="PDF4QT_Viewer_Shortcut" Directory="ProgramMenuDir" Name="VARGO PDF Reader" Description="Simple PDF viewer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VL_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
-        <ProgId Id='vargas_pdf_default_viewer.pdf' Description='PDF Document'>
+        <ProgId Id='vargo_pdf_default_viewer.pdf' Description='PDF Document'>
           <Extension Id='pdf' ContentType='application/pdf'>
             <Verb Id='open' Command='Open' TargetFile='filPdf4QtViewer' Argument='"%1"' />
           </Extension>
@@ -307,7 +307,7 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
     <ComponentGroup Id="PDF4QT_PageMaster">
       <Component Id="cmpPdf4QtPageMaster" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000043}">
         <File Id="filPdf4QtPageMaster" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtPageMaster.exe">
-          <Shortcut Id="PDF4QT_DPO_Shortcut" Directory="ProgramMenuDir" Name="VARGAS PDF Page Organizer" Description="PDF Document page organizer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_DPO_Icon.exe" IconIndex="0" Advertise="yes"/>
+          <Shortcut Id="PDF4QT_DPO_Shortcut" Directory="ProgramMenuDir" Name="VARGO PDF Page Organizer" Description="PDF Document page organizer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_DPO_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
       </Component>
     </ComponentGroup>
@@ -321,7 +321,7 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
     <ComponentGroup Id="PDF4QT_Diff">
       <Component Id="cmpPdf4QtDiff" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000044}">
         <File Id="filPdf4QtDiff" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtDiff.exe">
-          <Shortcut Id="PDF4QT_DD_Shortcut" Directory="ProgramMenuDir" Name="VARGAS PDF Compare" Description="Compare two similar PDF documents" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_DD_Icon.exe" IconIndex="0" Advertise="yes"/>
+          <Shortcut Id="PDF4QT_DD_Shortcut" Directory="ProgramMenuDir" Name="VARGO PDF Compare" Description="Compare two similar PDF documents" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_DD_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
       </Component>
     </ComponentGroup>
