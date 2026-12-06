@@ -38,15 +38,15 @@ int main(int argc, char *argv[])
     QApplication application(argc, argv);
 
     QCoreApplication::setOrganizationName("VARGO");
-    QCoreApplication::setApplicationName("VARGAS PDF PRO Launcher");
-    QApplication::setApplicationDisplayName(QApplication::translate("Application", "VARGAS PDF PRO Launcher"));
+    QCoreApplication::setApplicationName("VARGO PDF Launcher");
+    QApplication::setApplicationDisplayName(QApplication::translate("Application", "VARGO PDF Launcher"));
 
     QCommandLineParser parser;
     QCommandLineOption configPath = pdf::PDFSettings::getConfigPathOption();
     parser.setApplicationDescription(QCoreApplication::applicationName());
     parser.addOption(configPath);
     parser.addHelpOption();
-    parser.addPositionalArgument("file", "The PDF file to open in VARGAS PDF Reader.");
+    parser.addPositionalArgument("file", "The PDF file to open in VARGO PDF Reader.");
     parser.process(application);
     pdf::PDFSettings::applyCommandLineSettingsPath(parser);
 
