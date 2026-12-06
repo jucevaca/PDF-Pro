@@ -31,6 +31,7 @@
 #include <QSettings>
 #include <QApplication>
 #include <QCommandLineParser>
+#include "../branding/vargoappearance.h"
 #include <QSplashScreen>
 #include <QPainter>
 #include <QFont>
@@ -122,6 +123,7 @@ int main(int argc, char *argv[])
     application.processEvents();
 
     pdfviewer::PDFEditorMainWindow mainWindow;
+    applyVargoAppearance(mainWindow);
     mainWindow.show();
     splash.finish(&mainWindow);
 
