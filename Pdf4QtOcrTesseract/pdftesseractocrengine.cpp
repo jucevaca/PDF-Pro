@@ -24,7 +24,11 @@
 
 #include <QDir>
 #include <QFile>
-#include <QUuid>
+#include <QTemporaryFile>
+
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#endif
 #include <QElapsedTimer>
 
 #include <tesseract/baseapi.h>
@@ -229,12 +233,32 @@ std::optional<QByteArray> PDFTesseractOCREngineHelper::encodeFileNameForEngine(c
     const QString nativeFileName = QDir::toNativeSeparators(fileName);
 
 #ifdef Q_OS_WIN
-    const QByteArray encoded = nativeFileName.toLocal8Bit();
-    if (QString::fromLocal8Bit(encoded) != nativeFileName)
+    const auto encode = [](const QString& path) -> std::optional<QByteArray>
     {
+        const QByteArray bytes = path.toLocal8Bit();
+        if (QString::fromLocal8Bit(bytes) == path)
+        {
+            return bytes;
+        }
         return std::nullopt;
+    };
+    if (auto encoded = encode(nativeFileName))
+    {
+        return encoded;
     }
-    return encoded;
+
+    const std::wstring wideName = nativeFileName.toStdWString();
+    const DWORD capacity = GetShortPathNameW(wideName.c_str(), nullptr, 0);
+    if (capacity != 0)
+    {
+        std::wstring shortName(capacity, L'\0');
+        const DWORD length = GetShortPathNameW(wideName.c_str(), shortName.data(), capacity);
+        if (length != 0 && length < capacity)
+        {
+            return encode(QString::fromWCharArray(shortName.data(), length));
+        }
+    }
+    return std::nullopt;
 #else
     return nativeFileName.toUtf8();
 #endif
@@ -426,32 +450,40 @@ public:
                 return PDFOCRError::none();
             }
 
-            const QString workingDirectory = QDir(models.dataPath).absolutePath() + QStringLiteral("/../user");
-            QDir().mkpath(workingDirectory);
-            fileName = QDir::cleanPath(QDir(workingDirectory).absoluteFilePath(QStringLiteral("%1-%2.txt").arg(prefix, QUuid::createUuid().toString(QUuid::Id128).left(8))));
-
-            QFile file(fileName);
+            const QString workingDirectory = QDir(models.dataPath).absoluteFilePath(QStringLiteral("../user"));
             const QByteArray data = lines.join(QChar('\n')).toUtf8() + "\n";
-            if (!file.open(QFile::WriteOnly | QFile::Truncate) || file.write(data) != data.size())
+            // Tesseract uses narrow fopen for these files on Windows. Try the
+            // system temporary directory if the OCR data path cannot be used.
+            const QStringList directories = { QDir::cleanPath(workingDirectory), QDir::tempPath() };
+            for (const QString& directory : directories)
             {
-                fileName.clear();
-                return PDFOCRError::create(PDFOCRErrorCode::InvalidConfiguration,
-                                           PDFTranslationContext::tr("User words cannot be written into the working directory '%1'.").arg(workingDirectory),
-                                           PDFTranslationContext::tr("Initialization"));
-            }
-            file.close();
+                if (!QDir().mkpath(directory))
+                {
+                    continue;
+                }
 
-            const std::optional<QByteArray> encodedFileName = PDFTesseractOCREngineHelper::encodeFileNameForEngine(fileName);
-            if (!encodedFileName)
-            {
-                return PDFOCRError::create(PDFOCRErrorCode::InvalidConfiguration,
-                                           PDFTranslationContext::tr("User words cannot be used, the path '%1' cannot be passed to the engine.").arg(fileName),
-                                           PDFTranslationContext::tr("Initialization"));
+                QTemporaryFile file(QDir(directory).filePath(prefix + QStringLiteral("-XXXXXX.txt")));
+                if (!file.open() || file.write(data) != data.size() || !file.flush())
+                {
+                    continue;
+                }
+
+                const QString candidate = file.fileName();
+                file.close();
+                const std::optional<QByteArray> encoded = PDFTesseractOCREngineHelper::encodeFileNameForEngine(candidate);
+                if (encoded)
+                {
+                    initNames.emplace_back(variable);
+                    initValues.emplace_back(encoded->constData());
+                    fileName = candidate;
+                    file.setAutoRemove(false);
+                    return PDFOCRError::none();
+                }
             }
 
-            initNames.emplace_back(variable);
-            initValues.emplace_back(encodedFileName->constData());
-            return PDFOCRError::none();
+            return PDFOCRError::create(PDFOCRErrorCode::InvalidConfiguration,
+                                       PDFTranslationContext::tr("Cannot create a temporary file for '%1' at a path Tesseract can open.").arg(prefix),
+                                       PDFTranslationContext::tr("Initialization"));
         };
 
         if (PDFOCRError error = writeUserFile(configuration.userWords, QStringLiteral("words"), "user_words_file", m_userWordsFile))
