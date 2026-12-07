@@ -32,9 +32,9 @@ jobs:
           if ($p.ExitCode -notin @(0,3010)) { Get-Content $log -Tail 100; throw "MSI exit $($p.ExitCode)" }
           try {
             $roots = @("$env:ProgramFiles\VARGO PDF PRO", "${env:ProgramFiles(x86)}\VARGO PDF PRO")
-            $root = $roots | Where-Object { Test-Path (Join-Path $_ 'Pdf4QtEditor.exe') } | Select-Object -First 1
+            $root = $roots | Where-Object { Test-Path (Join-Path $_ 'VargoPdfPro.exe') } | Select-Object -First 1
             if (!$root) { throw 'Installed editor not found' }
-            foreach ($exe in @('Pdf4QtEditor.exe','Pdf4QtViewer.exe')) {
+            foreach ($exe in @('VargoPdfPro.exe','VargoPdfReader.exe')) {
               $path = Join-Path $root $exe
               if (!(Test-Path $path)) { throw "Missing $exe" }
               $proc = Start-Process $path -PassThru

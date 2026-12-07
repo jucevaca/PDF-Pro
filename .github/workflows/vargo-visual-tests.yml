@@ -1,9 +1,11 @@
 name: VARGO Visual Tests
 on:
   workflow_dispatch:
-  push:
-    branches: [development]
-    paths: ['.github/workflows/vargo-visual-tests.yml']
+    inputs:
+      build_run_id:
+        description: Windows_MSI run ID for the VARGO build to capture
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
@@ -14,8 +16,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: VARGO-PDF-PRO-1.7.1.0.msi
-          run-id: 47691058891
+          pattern: VARGO-PDF-PRO-*.msi
+          run-id: ${{ inputs.build_run_id }}
           github-token: ${{ github.token }}
           path: artifact
       - name: Install and capture actual application
@@ -27,7 +29,7 @@ jobs:
           $p = Start-Process msiexec.exe -ArgumentList "/i `"$($msi.FullName)`" /qn /norestart" -Wait -PassThru
           if ($p.ExitCode -notin @(0,3010)) { throw "Install failed: $($p.ExitCode)" }
           $roots = @("$env:ProgramFiles\VARGO PDF PRO", "${env:ProgramFiles(x86)}\VARGO PDF PRO")
-          $root = $roots | Where-Object { Test-Path (Join-Path $_ 'Pdf4QtEditor.exe') } | Select-Object -First 1
+          $root = $roots | Where-Object { Test-Path (Join-Path $_ 'VargoPdfPro.exe') } | Select-Object -First 1
           if (!$root) { throw 'Editor missing' }
           New-Item -ItemType Directory -Force screenshots | Out-Null
           Add-Type -AssemblyName System.Drawing
@@ -44,7 +46,7 @@ jobs:
           }
           '@
           foreach ($theme in @('light','dark')) {
-            $proc = Start-Process (Join-Path $root 'Pdf4QtEditor.exe') -ArgumentList "--theme-$theme" -PassThru
+            $proc = Start-Process (Join-Path $root 'VargoPdfPro.exe') -ArgumentList "--theme-$theme" -PassThru
             try {
               for ($i=0; $i -lt 30; $i++) {
                 Start-Sleep -Seconds 1

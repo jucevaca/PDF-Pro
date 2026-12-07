@@ -272,8 +272,8 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
       <Component Id="cmpSignaturePlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000004B}">
         <File Id="filSignaturePlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\SignaturePlugin.dll" />
       </Component>
-      <Component Id="cmpPdf4QtEditor" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000041}">
-        <File Id="filPdf4QtEditor" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtEditor.exe">
+      <Component Id="cmpPdf4QtEditor" Directory="INSTALLFOLDER" Guid="{E5B1CB82-1005-4C44-BD29-FE8642AA74B1}">
+        <File Id="filPdf4QtEditor" KeyPath="yes" Source="$(var.MyInstallDir)\VargoPdfPro.exe">
           <Shortcut Id="PDF4QT_Editor_Shortcut" Directory="ProgramMenuDir" Name="VARGO PDF PRO" Description="Advanced PDF editor" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VP_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
         <ProgId Id='vargo_pdf_default_editor.pdf' Description='PDF Document'>
@@ -286,13 +286,13 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
   </Fragment>
 
   <Fragment>
-    <Icon Id="PDF4QT_VP_Icon.exe" SourceFile="$(var.MyInstallDir)\Pdf4QtEditor.exe"/>
+    <Icon Id="PDF4QT_VP_Icon.exe" SourceFile="$(var.MyInstallDir)\VargoPdfPro.exe"/>
   </Fragment>
 
   <Fragment>
     <ComponentGroup Id="PDF4QT_Viewer">
-      <Component Id="cmpPdf4QtViewer" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000042}">
-        <File Id="filPdf4QtViewer" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtViewer.exe">
+      <Component Id="cmpPdf4QtViewer" Directory="INSTALLFOLDER" Guid="{8A37FC1E-354B-4E82-A88D-1D015E177EFD}">
+        <File Id="filPdf4QtViewer" KeyPath="yes" Source="$(var.MyInstallDir)\VargoPdfReader.exe">
           <Shortcut Id="PDF4QT_Viewer_Shortcut" Directory="ProgramMenuDir" Name="VARGO PDF Reader" Description="Simple PDF viewer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VL_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
         <ProgId Id='vargo_pdf_default_viewer.pdf' Description='PDF Document'>
@@ -305,7 +305,7 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
   </Fragment>
 
   <Fragment>
-    <Icon Id="PDF4QT_VL_Icon.exe" SourceFile="$(var.MyInstallDir)\Pdf4QtViewer.exe"/>
+    <Icon Id="PDF4QT_VL_Icon.exe" SourceFile="$(var.MyInstallDir)\VargoPdfReader.exe"/>
   </Fragment>
 
   <Fragment>

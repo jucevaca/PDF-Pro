@@ -56,7 +56,12 @@ int main(int argc, char *argv[])
         QFileInfo fileInfo(positionalArguments.front());
         if (fileInfo.exists() && fileInfo.isFile())
         {
-            const bool launched = LaunchApplication::start("Pdf4QtViewer", QStringList{ fileInfo.absoluteFilePath() }, nullptr);
+#ifdef Q_OS_WIN
+            const QString viewerProgram = QStringLiteral("VargoPdfReader.exe");
+#else
+            const QString viewerProgram = QStringLiteral("Pdf4QtViewer");
+#endif
+            const bool launched = LaunchApplication::start(viewerProgram, QStringList{ fileInfo.absoluteFilePath() }, nullptr);
             return launched ? EXIT_SUCCESS : EXIT_FAILURE;
         }
     }
