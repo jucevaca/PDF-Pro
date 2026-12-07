@@ -333,15 +333,29 @@ jobs:
           $root = @("$env:ProgramFiles\VARGO PDF PRO", "${env:ProgramFiles(x86)}\VARGO PDF PRO") |
             Where-Object { Test-Path (Join-Path $_ 'VargoPdfPro.exe') } | Select-Object -First 1
           if (!$root) { throw 'VARGO PDF PRO installation directory not found' }
-          foreach ($exe in @('VargoPdfPro.exe', 'VargoPdfReader.exe')) {
+          $applications = @{
+            'VargoPdfPro.exe' = 'VARGO PDF PRO'
+            'VargoPdfReader.exe' = 'VARGO PDF Reader'
+          }
+          foreach ($exe in $applications.Keys) {
             $path = Join-Path $root $exe
             if (!(Test-Path $path)) { throw "Installed executable missing: $exe" }
-            $process = Start-Process $path -ArgumentList '--version' -PassThru
-            if (!$process.WaitForExit(15000)) {
-              $process.Kill()
-              throw "$exe did not respond to --version"
+            $process = Start-Process $path -WorkingDirectory $root -PassThru
+            try {
+              $deadline = [DateTime]::UtcNow.AddSeconds(30)
+              do {
+                $process.Refresh()
+                if ($process.HasExited) { throw "$exe exited early: $($process.ExitCode)" }
+                if ($process.MainWindowTitle -like "*$($applications[$exe])*" -and $process.Responding) { break }
+                Start-Sleep -Milliseconds 500
+              } while ([DateTime]::UtcNow -lt $deadline)
+              if ($process.MainWindowTitle -notlike "*$($applications[$exe])*" -or !$process.Responding) {
+                throw "$exe did not open a responsive VARGO window. Last title: $($process.MainWindowTitle)"
+              }
+              Write-Host "Verified $exe : $($process.MainWindowTitle)"
+            } finally {
+              if (!$process.HasExited) { Stop-Process -Id $process.Id -Force }
             }
-            if ($process.ExitCode -ne 0) { throw "$exe failed: $($process.ExitCode)" }
           }
           $programs = [Environment]::GetFolderPath('CommonPrograms')
           foreach ($label in @('VARGO PDF PRO', 'VARGO PDF Reader')) {
