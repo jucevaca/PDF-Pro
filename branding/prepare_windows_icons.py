@@ -28,7 +28,8 @@ for app in ("Pdf4QtEditor", "Pdf4QtViewer", "Pdf4QtLaunchPad"):
 art = Image.open(BRANDING / "vargo_pdf_pro_installer_branding.png").convert("RGB")
 wix = ROOT / "WixInstaller"
 # Fit artwork without stretching; keep WiX's expected bitmap dimensions.
-banner = Image.new("RGB", (493,58), "#102B50")
+# WiX renders the heading and description in dark text over this bitmap.
+banner = Image.new("RGB", (493,58), "#F2F6FC")
 mark = ImageOps.contain(logo, (150,54), Image.Resampling.LANCZOS)
 banner.paste(mark, (493-mark.width-12, (58-mark.height)//2), mark)
 banner.save(wix / "vargo-banner.bmp")

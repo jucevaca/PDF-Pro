@@ -2,6 +2,17 @@ name: Windows_MSI
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'branding/vargotools.h'
+      - 'Pdf4QtLibGui/pdfsidebarwidget.cpp'
+      - 'Pdf4QtEditor/CMakeLists.txt'
+      - 'Pdf4QtViewer/CMakeLists.txt'
+      - 'Pdf4QtLaunchPad/main.cpp'
+      - 'WixInstaller/Product.wxs.in'
+      - 'AppxManifest.xml.in'
+      - 'CMakeLists.txt'
   push:
     branches: [development]
     paths:
@@ -242,7 +253,7 @@ jobs:
           $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
           $dumpbin = Get-ChildItem "$vs\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
           $failed = $false
-          foreach ($binary in @("Pdf4QtLibCore.dll", "Pdf4QtLibGui.dll", "Pdf4QtEditor.exe", "Pdf4QtViewer.exe")) {
+          foreach ($binary in @("Pdf4QtLibCore.dll", "Pdf4QtLibGui.dll", "VargoPdfPro.exe", "VargoPdfReader.exe")) {
             $dependents = & $dumpbin.FullName /dependents "pdf4qt\build\install\usr\bin\$binary" | Out-String
             if ($LASTEXITCODE -ne 0) { Write-Error "dumpbin failed for $binary"; exit 1 }
             if ($dependents -match '(?i)\b(VCRUNTIME140D|VCRUNTIME140_1D|MSVCP140D|UCRTBASED)\.dll') {
@@ -307,6 +318,50 @@ jobs:
         run: |
           MakeAppx pack /d ".\pdf4qt\build\install\usr\bin" /p ".\pdf4qt\build\install\VARGO-PDF-PRO-${{ env.pdf4qt_version }}.msix"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify installed VARGO executables and shortcuts
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $msi = (Resolve-Path ".\pdf4qt\build\install\${{ env.msipackagefilename }}").Path
+          $log = Join-Path $env:RUNNER_TEMP 'vargo-msi.log'
+          $setup = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart /L*v `"$log`"" -Wait -PassThru
+          if ($setup.ExitCode -notin @(0, 3010)) {
+            Get-Content $log -Tail 100
+            throw "MSI installation failed: $($setup.ExitCode)"
+          }
+          $root = @("$env:ProgramFiles\VARGO PDF PRO", "${env:ProgramFiles(x86)}\VARGO PDF PRO") |
+            Where-Object { Test-Path (Join-Path $_ 'VargoPdfPro.exe') } | Select-Object -First 1
+          if (!$root) { throw 'VARGO PDF PRO installation directory not found' }
+          $applications = @{
+            'VargoPdfPro.exe' = 'VARGO PDF PRO'
+            'VargoPdfReader.exe' = 'VARGO PDF Reader'
+          }
+          foreach ($exe in $applications.Keys) {
+            $path = Join-Path $root $exe
+            if (!(Test-Path $path)) { throw "Installed executable missing: $exe" }
+            $process = Start-Process $path -WorkingDirectory $root -PassThru
+            try {
+              $deadline = [DateTime]::UtcNow.AddSeconds(30)
+              do {
+                $process.Refresh()
+                if ($process.HasExited) { throw "$exe exited early: $($process.ExitCode)" }
+                if ($process.MainWindowTitle -like "*$($applications[$exe])*" -and $process.Responding) { break }
+                Start-Sleep -Milliseconds 500
+              } while ([DateTime]::UtcNow -lt $deadline)
+              if ($process.MainWindowTitle -notlike "*$($applications[$exe])*" -or !$process.Responding) {
+                throw "$exe did not open a responsive VARGO window. Last title: $($process.MainWindowTitle)"
+              }
+              Write-Host "Verified $exe : $($process.MainWindowTitle)"
+            } finally {
+              if (!$process.HasExited) { Stop-Process -Id $process.Id -Force }
+            }
+          }
+          $programs = [Environment]::GetFolderPath('CommonPrograms')
+          foreach ($label in @('VARGO PDF PRO', 'VARGO PDF Reader')) {
+            $shortcut = Join-Path $programs "VARGO PDF PRO\$label.lnk"
+            if (!(Test-Path $shortcut)) { throw "Start menu shortcut missing: $label" }
+          }
 
       # The zip archive is created here (not by Create_Release_Draft), so the attested file is the file of the
       # release
