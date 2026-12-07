@@ -47,6 +47,7 @@
 #include <QDesktopServices>
 #include <QMessageBox>
 #include <QPainter>
+#include <QStyle>
 #include <QTextToSpeech>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -533,7 +534,8 @@ void PDFSidebarWidget::updatePageButtonIconSize()
     const int buttonWidth = qMax(8, qRound(baseButtonWidth * scale));
 
     ui->scrollArea->setWidgetResizable(true);
-    ui->scrollArea->setFixedWidth(buttonWidth);
+    const int scrollBarWidth = ui->scrollArea->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, ui->scrollArea);
+    ui->scrollArea->setFixedWidth(buttonWidth + scrollBarWidth + 2 * ui->scrollArea->frameWidth());
     ui->scrollAreaWidgetContents->setFixedWidth(buttonWidth);
 
     ui->scrollArea->updateGeometry();
