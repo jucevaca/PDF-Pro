@@ -276,7 +276,12 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
         <File Id="filPdf4QtEditor" KeyPath="yes" Source="$(var.MyInstallDir)\VargoPdfPro.exe">
           <Shortcut Id="PDF4QT_Editor_Shortcut" Directory="ProgramMenuDir" Name="VARGO PDF PRO" Description="Advanced PDF editor" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VP_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
-        <ProgId Id='vargo_pdf_default_editor.pdf' Description='PDF Document'>
+        <RegistryValue Root="HKLM" Key="Software\RegisteredApplications" Name="VARGO PDF PRO" Value="Software\VARGO\PDF Pro\Capabilities" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\VARGO\PDF Pro\Capabilities" Name="ApplicationName" Value="VARGO PDF PRO" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\VARGO\PDF Pro\Capabilities" Name="ApplicationDescription" Value="Edit and view PDF files with VARGO PDF PRO." Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\VARGO\PDF Pro\Capabilities\FileAssociations" Name=".pdf" Value="vargo_pdf_default_editor.pdf" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.pdf\OpenWithProgids" Name="vargo_pdf_default_editor.pdf" Value="" Type="string" />
+        <ProgId Id='vargo_pdf_default_editor.pdf' Description='VARGO PDF PRO PDF Document'>
           <Extension Id='pdf' ContentType='application/pdf'>
             <Verb Id='open' Command='Open' TargetFile='filPdf4QtEditor' Argument='"%1"' />
           </Extension>
@@ -295,7 +300,12 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
         <File Id="filPdf4QtViewer" KeyPath="yes" Source="$(var.MyInstallDir)\VargoPdfReader.exe">
           <Shortcut Id="PDF4QT_Viewer_Shortcut" Directory="ProgramMenuDir" Name="VARGO PDF Reader" Description="Simple PDF viewer" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VL_Icon.exe" IconIndex="0" Advertise="yes"/>
         </File>
-        <ProgId Id='vargo_pdf_default_viewer.pdf' Description='PDF Document'>
+        <RegistryValue Root="HKLM" Key="Software\RegisteredApplications" Name="VARGO PDF Reader" Value="Software\VARGO\PDF Reader\Capabilities" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\VARGO\PDF Reader\Capabilities" Name="ApplicationName" Value="VARGO PDF Reader" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\VARGO\PDF Reader\Capabilities" Name="ApplicationDescription" Value="View PDF files with VARGO PDF Reader." Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\VARGO\PDF Reader\Capabilities\FileAssociations" Name=".pdf" Value="vargo_pdf_default_viewer.pdf" Type="string" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.pdf\OpenWithProgids" Name="vargo_pdf_default_viewer.pdf" Value="" Type="string" />
+        <ProgId Id='vargo_pdf_default_viewer.pdf' Description='VARGO PDF Reader PDF Document'>
           <Extension Id='pdf' ContentType='application/pdf'>
             <Verb Id='open' Command='Open' TargetFile='filPdf4QtViewer' Argument='"%1"' />
           </Extension>
