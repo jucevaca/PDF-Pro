@@ -24,6 +24,9 @@
 inline void installVargoTools(QMainWindow& window, bool editor)
 {
     auto tr = [](const char* s) { return QCoreApplication::translate("VargoTools", s); };
+    window.setCorner(Qt::BottomLeftCorner, Qt::BottomDockWidgetArea);
+    window.setCorner(Qt::BottomRightCorner, Qt::BottomDockWidgetArea);
+
     auto* dock = new QDockWidget(tr("Quick tools"), &window);
     dock->setObjectName(QStringLiteral("vargoQuickTools"));
     dock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea);
@@ -65,21 +68,30 @@ inline void installVargoTools(QMainWindow& window, bool editor)
         add("actionEncryption");
     }
     layout->addStretch();
-    dock->setWidget(body);
+    auto* quickToolsScroll = new QScrollArea(dock);
+    quickToolsScroll->setWidgetResizable(true);
+    quickToolsScroll->setWidget(body);
+    dock->setWidget(quickToolsScroll);
     window.addDockWidget(Qt::RightDockWidgetArea, dock);
+    dock->hide();
     if (auto* view = window.findChild<QMenu*>(QStringLiteral("menuView"))) {
         view->addSeparator();
         view->addAction(dock->toggleViewAction());
     }
 
-    // Preserve the original toolbar (page and zoom controls), but hide it by default.
-    if (auto* standard = window.findChild<QToolBar*>(QStringLiteral("mainToolBar"))) {
-        standard->hide();
-        if (auto* view = window.findChild<QMenu*>(QStringLiteral("menuView")))
-            view->addAction(standard->toggleViewAction());
+    // Keep plugin toolbars and page/zoom fields available on demand.
+    if (auto* view = window.findChild<QMenu*>(QStringLiteral("menuView")))
+    {
+        auto* toolbars = view->addMenu(tr("Toolbars"));
+        const auto existingToolbars = window.findChildren<QToolBar*>(QString(), Qt::FindDirectChildrenOnly);
+        for (QToolBar* toolbar : existingToolbars)
+        {
+            toolbars->addAction(toolbar->toggleViewAction());
+            toolbar->hide();
+        }
+        toolbars->menuAction()->setVisible(!existingToolbars.isEmpty());
     }
 
-    // Keep the original menus available and mirror their actions in a tabbed ribbon.
     auto* ribbon = new QDockWidget(tr("Ribbon"), &window);
     ribbon->setObjectName(QStringLiteral("vargoRibbon"));
     ribbon->setAllowedAreas(Qt::TopDockWidgetArea);
@@ -160,9 +172,6 @@ inline void installVargoTools(QMainWindow& window, bool editor)
     }
     ribbon->setWidget(tabs);
     window.addDockWidget(Qt::TopDockWidgetArea, ribbon);
-    if (auto* view = window.findChild<QMenu*>(QStringLiteral("menuView")))
-        view->addAction(ribbon->toggleViewAction());
-
     if (auto* helpMenu = window.findChild<QMenu*>(QStringLiteral("menuHelp")))
     {
         if (auto* sponsor = window.findChild<QAction*>(QStringLiteral("actionBecomeASponsor")))
@@ -184,4 +193,43 @@ inline void installVargoTools(QMainWindow& window, bool editor)
             QMessageBox::information(&window, tr("VARGO PDF Help"), instructions);
         });
     }
+    // Keep the full command set in the ribbon and reuse the existing search widget.
+    auto* classicMenu = window.menuBar();
+    auto* corner = new QWidget(tabs);
+    auto* cornerLayout = new QHBoxLayout(corner);
+    cornerLayout->setContentsMargins(4, 0, 4, 0);
+    if (auto* search = classicMenu->cornerWidget())
+    {
+        classicMenu->setCornerWidget(nullptr);
+        cornerLayout->addWidget(search);
+        search->show();
+    }
+
+    auto* commands = new QToolButton(corner);
+    commands->setText(tr("All commands"));
+    commands->setPopupMode(QToolButton::InstantPopup);
+    auto* commandMenu = new QMenu(commands);
+    const auto registerShortcuts = [&](auto&& visit, QMenu* menu) -> void {
+        for (QAction* action : menu->actions())
+        {
+            if (auto* submenu = action->menu())
+                visit(visit, submenu);
+            else if (!action->shortcuts().isEmpty() &&
+                     (action->shortcutContext() == Qt::WindowShortcut ||
+                      action->shortcutContext() == Qt::ApplicationShortcut))
+                window.addAction(action);
+        }
+    };
+    for (QAction* action : classicMenu->actions())
+    {
+        if (auto* menu = action->menu())
+        {
+            commandMenu->addAction(action);
+            registerShortcuts(registerShortcuts, menu);
+        }
+    }
+    commands->setMenu(commandMenu);
+    cornerLayout->addWidget(commands);
+    tabs->setCornerWidget(corner);
+    classicMenu->hide();
 }
