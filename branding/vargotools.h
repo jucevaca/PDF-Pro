@@ -92,14 +92,9 @@ inline void installVargoTools(QMainWindow& window, bool editor)
         toolbars->menuAction()->setVisible(!existingToolbars.isEmpty());
     }
 
-    auto* ribbon = new QDockWidget(tr("Ribbon"), &window);
-    ribbon->setObjectName(QStringLiteral("vargoRibbon"));
-    ribbon->setAllowedAreas(Qt::TopDockWidgetArea);
-    ribbon->setFeatures(QDockWidget::NoDockWidgetFeatures);
-    auto* ribbonTitle = new QWidget(ribbon);
-    ribbonTitle->setFixedHeight(0);
-    ribbon->setTitleBarWidget(ribbonTitle);
-    auto* tabs = new QTabWidget(ribbon);
+    // Reserve the full top edge independently of the sidebar and tool docks.
+    auto* tabs = new QTabWidget(&window);
+    tabs->setObjectName(QStringLiteral("vargoRibbon"));
     tabs->setDocumentMode(true);
     tabs->tabBar()->setExpanding(false);
     tabs->setUsesScrollButtons(true);
@@ -170,8 +165,6 @@ inline void installVargoTools(QMainWindow& window, bool editor)
         category("Optimize", {"actionOptimize", "actionOptimizeImages", "actionCreateBitonalDocument", "actionRender_to_Images"});
         category("Protect", {"actionEncryption", "actionSanitize", "actionRemoveExternalLinks", "actionCertificateManager"});
     }
-    ribbon->setWidget(tabs);
-    window.addDockWidget(Qt::TopDockWidgetArea, ribbon);
     if (auto* helpMenu = window.findChild<QMenu*>(QStringLiteral("menuHelp")))
     {
         if (auto* sponsor = window.findChild<QAction*>(QStringLiteral("actionBecomeASponsor")))
@@ -224,12 +217,13 @@ inline void installVargoTools(QMainWindow& window, bool editor)
     {
         if (auto* menu = action->menu())
         {
-            commandMenu->addAction(action);
+            menu->setParent(commandMenu, menu->windowFlags());
+            commandMenu->addMenu(menu);
             registerShortcuts(registerShortcuts, menu);
         }
     }
     commands->setMenu(commandMenu);
     cornerLayout->addWidget(commands);
     tabs->setCornerWidget(corner);
-    classicMenu->hide();
+    window.setMenuWidget(tabs);
 }
