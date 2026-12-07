@@ -269,6 +269,9 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
 
   <Fragment>
     <ComponentGroup Id="PDF4QT_Editor">
+      <Component Id="cmpSignaturePlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000004B}">
+        <File Id="filSignaturePlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\SignaturePlugin.dll" />
+      </Component>
       <Component Id="cmpPdf4QtEditor" Directory="INSTALLFOLDER" Guid="{B4AB8ED8-5B20-4A9C-92B1-000000000041}">
         <File Id="filPdf4QtEditor" KeyPath="yes" Source="$(var.MyInstallDir)\Pdf4QtEditor.exe">
           <Shortcut Id="PDF4QT_Editor_Shortcut" Directory="ProgramMenuDir" Name="VARGO PDF PRO" Description="Advanced PDF editor" WorkingDirectory="INSTALLFOLDER" Icon="PDF4QT_VP_Icon.exe" IconIndex="0" Advertise="yes"/>
@@ -352,9 +355,6 @@ ${PDF4QT_WIX_OCR_COMPONENTS}<?endif?>
       </Component>
       <Component Id="cmpSoftProofingPlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000004A}">
         <File Id="filSoftProofingPlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\SoftProofingPlugin.dll" />
-      </Component>
-      <Component Id="cmpSignaturePlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000004B}">
-        <File Id="filSignaturePlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\SignaturePlugin.dll" />
       </Component>
       <Component Id="cmpEditorPlugin" Directory="dir_pdfplugins" Guid="{B4AB8ED8-5B20-4A9C-92B1-00000000004C}">
         <File Id="filEditorPlugin" KeyPath="yes" Source="$(var.MyInstallDir)\pdfplugins\EditorPlugin.dll" />

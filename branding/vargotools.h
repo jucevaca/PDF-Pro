@@ -11,6 +11,8 @@
 #include <QMenu>
 #include <QLabel>
 #include <QTabWidget>
+#include <QTabBar>
+#include <QMessageBox>
 #include <QHBoxLayout>
 #include <QScrollArea>
 #include <QSizePolicy>
@@ -78,12 +80,17 @@ inline void installVargoTools(QMainWindow& window, bool editor)
     }
 
     // Keep the original menus available and mirror their actions in a tabbed ribbon.
-    auto* ribbon = new QToolBar(tr("Ribbon"), &window);
+    auto* ribbon = new QDockWidget(tr("Ribbon"), &window);
     ribbon->setObjectName(QStringLiteral("vargoRibbon"));
-    ribbon->setAllowedAreas(Qt::TopToolBarArea);
-    ribbon->setMovable(false);
+    ribbon->setAllowedAreas(Qt::TopDockWidgetArea);
+    ribbon->setFeatures(QDockWidget::NoDockWidgetFeatures);
+    auto* ribbonTitle = new QWidget(ribbon);
+    ribbonTitle->setFixedHeight(0);
+    ribbon->setTitleBarWidget(ribbonTitle);
     auto* tabs = new QTabWidget(ribbon);
     tabs->setDocumentMode(true);
+    tabs->tabBar()->setExpanding(false);
+    tabs->setUsesScrollButtons(true);
     tabs->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     // Plugin actions are owned by their plugins rather than by the main window.
     // Find their actual QAction objects through the existing menus.
@@ -151,10 +158,30 @@ inline void installVargoTools(QMainWindow& window, bool editor)
         category("Optimize", {"actionOptimize", "actionOptimizeImages", "actionCreateBitonalDocument", "actionRender_to_Images"});
         category("Protect", {"actionEncryption", "actionSanitize", "actionRemoveExternalLinks", "actionCertificateManager"});
     }
-    ribbon->addWidget(tabs);
-    window.addToolBarBreak(Qt::TopToolBarArea);
-    window.addToolBar(Qt::TopToolBarArea, ribbon);
+    ribbon->setWidget(tabs);
+    window.addDockWidget(Qt::TopDockWidgetArea, ribbon);
     if (auto* view = window.findChild<QMenu*>(QStringLiteral("menuView")))
         view->addAction(ribbon->toggleViewAction());
 
+    if (auto* helpMenu = window.findChild<QMenu*>(QStringLiteral("menuHelp")))
+    {
+        if (auto* sponsor = window.findChild<QAction*>(QStringLiteral("actionBecomeASponsor")))
+            helpMenu->removeAction(sponsor);
+
+        auto* help = new QAction(tr("VARGO PDF Help"), helpMenu);
+        const auto actions = helpMenu->actions();
+        helpMenu->insertAction(actions.isEmpty() ? nullptr : actions.first(), help);
+        QObject::connect(help, &QAction::triggered, &window, [&window, editor, tr]() {
+            QString instructions = tr("Use Home to open a PDF. Use View to change the page layout or zoom, and Text to select and copy text.");
+            if (editor)
+            {
+                instructions += QStringLiteral("\n\n") + tr("To add a signature image, open a PDF and choose Sign PDF, then Activate signature creator. Import and place the image, apply it with Sign Electronically, and save the PDF.");
+            }
+            else
+            {
+                instructions += QStringLiteral("\n\n") + tr("Open VARGO PDF Pro from the Start menu to edit or sign a PDF.");
+            }
+            QMessageBox::information(&window, tr("VARGO PDF Help"), instructions);
+        });
+    }
 }

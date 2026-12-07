@@ -652,18 +652,13 @@ void SignaturePlugin::setActive(bool active)
 
 void SignaturePlugin::updateActions()
 {
-    m_actions[Activate]->setEnabled(m_document);
+    m_actions[Activate]->setEnabled(m_document && m_widget && !m_widget->isAnySceneActive(&m_scene));
 
     if (!m_scene.isActive() || !m_document)
     {
         // Inactive scene - disable all except activate action and certificates
         for (QAction* action : m_actions)
         {
-            if (action == m_actions[Activate])
-            {
-                action->setEnabled(m_widget && !m_widget->isAnySceneActive(&m_scene));
-            }
-
             if (action == m_actions[Activate] ||
                 action == m_actions[Certificates])
             {
